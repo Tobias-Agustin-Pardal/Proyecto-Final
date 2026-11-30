@@ -13,6 +13,3 @@ Abrir `index.html` en un navegador. No requiere instalación ni servidor.
 - Los enlaces del menú representan las secciones previstas para el sistema.
 - Se utilizó HTML semántico y CSS separado, sin frameworks ni JavaScript.
 - La tipografía se carga desde Google Fonts; si no hay conexión se utilizan fuentes alternativas.
-
-
--gola

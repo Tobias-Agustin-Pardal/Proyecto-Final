@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,17 +7,19 @@
 
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/reservas.css">
+    <link rel="stylesheet" href="../css/reserva-popup.css">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
     <div class="pagina">
+        <!-- BARRA LATERAL -->
         <div class="cont-iz">
             <div class="cabecera-iz">
                 <span class="marca-simbolo"></span>
             </div>
             <div class="cont-opciones">
-                <div class="opcion-iz ">
+                <div class="opcion-iz">
                     <i class="fa-solid fa-house iconos"></i>
                     <a href="../index.html">Inicio</a>
                 </div>
@@ -38,31 +40,302 @@
                 </div>
             </div>
         </div>
+
+        <!-- CONTENIDO DERECHO -->
         <div class="cont-der">
+            <!-- BANNER LIMPIO CON ACCIÓN PRINCIPAL -->
             <div class="banner">
-                <div class="banner-overlay">
-                    <h1 class="titulo-banner">Panel Principal</h1>
-                    <span class="subtitulo-banner">Resumen general de cabañas</span>
+                <div class="banner-overlay banner-reservas">
+                    <div>
+                        <h1 class="titulo-banner">Gestión de Reservas</h1>
+                        <span class="subtitulo-banner">Listado completo, estados y disponibilidad</span>
+                    </div>
+                    <button class="btn-nueva-reserva" id="btnNuevaReserva">
+                        <i class="fa-solid fa-plus"></i> Nueva Reserva
+                    </button>
                 </div>
             </div>
-            <div class="filtros"></div>
+
+            <!-- BARRA DE FILTROS -->
+            <div class="filtros">
+                <div class="grupo-filtro buscador">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="filtroNombre" placeholder="Buscar huésped...">
+                </div>
+
+                <div class="grupo-filtro">
+                    <select id="filtroCabana">
+                        <option value="todas">Todas las cabañas</option>
+                        <option value="1">Cabaña 1</option>
+                        <option value="2">Cabaña 2</option>
+                        <option value="3">Cabaña 3</option>
+                        <option value="4">Cabaña 4</option>
+                    </select>
+                </div>
+
+                <div class="grupo-filtro">
+                    <select id="filtroEstado">
+                        <option value="todos">Todos los estados</option>
+                        <option value="curso">En curso</option>
+                        <option value="pendiente">Pendiente / Próxima</option>
+                        <option value="finalizada">Finalizada</option>
+                    </select>
+                </div>
+
+                <div class="grupo-filtro">
+                    <input type="date" id="filtroFecha" title="Filtrar por fecha">
+                </div>
+
+                <button class="btn-limpiar" id="btnLimpiarFiltros" title="Limpiar filtros">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+            </div>
+
+            <!-- CONTENEDOR SCROLLEABLE DE TARJETAS -->
             <div class="cont-alquileres">
                 <div class="tarjeta-alq">
                     <div class="alq-izq">
                         <div class="iconos-alq">LM</div>
                         <div class="datos-cliente">
                             <span class="usuario">Lucas Martínez</span>
-                            <span class="cabana-tag">Cabaña 1 • En curso</span>
+                            <div class="tags-fila">
+                                <span class="cabana-tag">Cabaña 1 • En curso</span>
+                                <span class="pago-tag pagado">Pago total</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="alq-der">
+                    <div class="alq-centro">
                         <span class="descripcion">20/11/26 al 25/11/26 (5 días)</span>
                         <span class="monto-alq">$375.000</span>
+                    </div>
+                    <div class="alq-acciones">
+                        <button class="btn-accion" title="Editar reserva"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn-accion eliminar" title="Cancelar reserva"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+
+                <div class="tarjeta-alq">
+                    <div class="alq-izq">
+                        <div class="iconos-alq">PS</div>
+                        <div class="datos-cliente">
+                            <span class="usuario">Paula Sánchez</span>
+                            <div class="tags-fila">
+                                <span class="cabana-tag">Cabaña 3 • En curso</span>
+                                <span class="pago-tag senado">Señado (50%)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="alq-centro">
+                        <span class="descripcion">21/11/26 al 24/11/26 (3 días)</span>
+                        <span class="monto-alq">$225.000</span>
+                    </div>
+                    <div class="alq-acciones">
+                        <button class="btn-accion" title="Editar reserva"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn-accion eliminar" title="Cancelar reserva"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+
+                <div class="tarjeta-alq">
+                    <div class="alq-izq">
+                        <div class="iconos-alq">AP</div>
+                        <div class="datos-cliente">
+                            <span class="usuario">Andrés Pereyra</span>
+                            <div class="tags-fila">
+                                <span class="cabana-tag pendiente">Cabaña 4 • Próxima</span>
+                                <span class="pago-tag senado">Señado</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="alq-centro">
+                        <span class="descripcion">25/11/26 al 28/11/26 (3 días)</span>
+                        <span class="monto-alq">$210.000</span>
+                    </div>
+                    <div class="alq-acciones">
+                        <button class="btn-accion" title="Editar reserva"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn-accion eliminar" title="Cancelar reserva"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+
+                <div class="tarjeta-alq">
+                    <div class="alq-izq">
+                        <div class="iconos-alq">CS</div>
+                        <div class="datos-cliente">
+                            <span class="usuario">Cora Serodino</span>
+                            <div class="tags-fila">
+                                <span class="cabana-tag finalizada">Cabaña 2 • Finalizada</span>
+                                <span class="pago-tag pagado">Pago total</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="alq-centro">
+                        <span class="descripcion">22/11/26 al 24/11/26 (2 días)</span>
+                        <span class="monto-alq">$150.000</span>
+                    </div>
+                    <div class="alq-acciones">
+                        <button class="btn-accion" title="Ver detalle"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn-accion eliminar" title="Eliminar registro"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+
+                <div class="tarjeta-alq">
+                    <div class="alq-izq">
+                        <div class="iconos-alq">MP</div>
+                        <div class="datos-cliente">
+                            <span class="usuario">Mariana Paz</span>
+                            <div class="tags-fila">
+                                <span class="cabana-tag pendiente">Cabaña 1 • Próxima</span>
+                                <span class="pago-tag pendiente-pago">Sin seña</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="alq-centro">
+                        <span class="descripcion">27/11/26 al 30/11/26 (3 días)</span>
+                        <span class="monto-alq">$240.000</span>
+                    </div>
+                    <div class="alq-acciones">
+                        <button class="btn-accion" title="Editar reserva"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn-accion eliminar" title="Cancelar reserva"><i class="fa-solid fa-trash"></i></button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    <div class="modal-backdrop" id="modalNuevaReserva">
+        <div class="modal-caja">
+            
+            <div class="modal-header">
+                <div>
+                    <h2 id="tituloModalReserva">Nueva Reserva</h2>
+                    <span class="modal-sub">Completá los datos de la estadía</span>
+                </div>
+                <button type="button" class="btn-cerrar-modal" id="btnCerrarModal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="formNuevaReserva" class="modal-form">
+                <div class="fila-doble">
+                    <div class="campo">
+                        <label for="resCabana">Cabaña</label>
+                        <select id="resCabana" name="cabana" required>
+                            <option value="" disabled selected>Seleccionar...</option>
+                            <option value="1" data-precio-noche="75000">Cabaña 1 ($75.000/noche)</option>
+                            <option value="2" data-precio-noche="75000">Cabaña 2 ($75.000/noche)</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="resMetodoPago">Método de pago</label>
+                        <select id="resMetodoPago" name="metodo_pago" required>
+                            <option value="transferencia">Transferencia</option>
+                            <option value="efectivo">Efectivo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="fila-doble">
+                    <div class="campo">
+                        <label for="resNombre">Nombre</label>
+                        <input type="text" id="resNombre" name="nombre" placeholder="Ej. Lucas" required>
+                    </div>
+                    <div class="campo">
+                        <label for="resApellido">Apellido</label>
+                        <input type="text" id="resApellido" name="apellido" placeholder="Ej. Martínez" required>
+                    </div>
+                </div>
+
+                <div class="fila-doble">
+                    <div class="campo">
+                        <label for="resDni">DNI</label>
+                        <input type="text" id="resDni" name="dni" placeholder="Ej. 38.123.456" required>
+                    </div>
+                    <div class="campo">
+                        <label for="resTelefono">Teléfono</label>
+                        <input type="tel" id="resTelefono" name="telefono" placeholder="Ej. 291 4123456" required>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="resMail">Mail</label>
+                    <input type="email" id="resMail" name="mail" placeholder="cliente@correo.com">
+                </div>
+
+                <div class="fila-fechas">
+                    <div class="campo">
+                        <label for="resFechaDesde">Desde</label>
+                        <input type="date" id="resFechaDesde" name="fecha_desde" required>
+                    </div>
+                    <div class="campo">
+                        <label for="resFechaHasta">Hasta</label>
+                        <input type="date" id="resFechaHasta" name="fecha_hasta" required>
+                    </div>
+                    <div class="badge-dias" id="badgeDias">
+                        <span class="num-dias">0</span>
+                        <span class="txt-dias">días</span>
+                    </div>
+                </div>
+
+                <div class="campo bloque-servicios">
+                    <span class="etiqueta-bloque">Servicios extras</span>
+
+                    <div class="selector-servicios-wrap">
+                        <!-- DIV PRINCIPAL: burbujas agregadas + botón "+" -->
+                        <div class="div-servicios" id="divServicios">
+                            <!-- Ejemplo de burbuja ya agregada (podés dejarlo vacío y que lo llene JS) -->
+                            <span class="burbuja-servicio" data-precio="12000">
+                                Servicio de Blanco
+                                <button type="button" class="btn-quitar-servicio" aria-label="Quitar Servicio de Blanco">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </span>
+
+                            <!-- Botón "+" dentro del mismo div -->
+                            <button type="button" class="btn-mas-servicio" id="btnAbrirMenuServicios" aria-expanded="false" title="Agregar servicio">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+
+                        <!-- LISTA DESPLEGABLE DE SERVICIOS -->
+                        <div class="menu-servicios" id="menuServicios">
+                            <button type="button" class="opcion-servicio" data-nombre="Servicio de Blanco" data-precio="12000">
+                                <span>Servicio de Blanco</span>
+                                <strong>+$12.000</strong>
+                            </button>
+                            <button type="button" class="opcion-servicio" data-nombre="Leña" data-precio="15000">
+                                <span>Leña</span>
+                                <strong>+$15.000</strong>
+                            </button>
+                            <button type="button" class="opcion-servicio" data-nombre="Desayuno" data-precio="20000">
+                                <span>Desayuno</span>
+                                <strong>+$20.000</strong>
+                            </button>
+                            <button type="button" class="opcion-servicio" data-nombre="Mascota" data-precio="18000">
+                                <span>Mascota</span>
+                                <strong>+$18.000</strong>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resumen-montos">
+                    <div class="monto-box">
+                        <span>Valor de la seña (30%)</span>
+                        <strong id="valorSena">$0</strong>
+                    </div>
+                    <div class="monto-box total">
+                        <span>Valor total</span>
+                        <strong id="valorTotal">$0</strong>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secundario" id="btnCancelarModal">Cancelar</button>
+                    <button type="submit" class="btn-primario">Guardar Reserva</button>
+                </div>
+            </form>
+        </div>
+    </div>
     <script src="../js/main.js"></script>
+    <script src="../js/servicios.js"></script>
 </body>
 </html>
