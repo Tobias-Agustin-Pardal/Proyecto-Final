@@ -1,37 +1,153 @@
 .banner {
     background-image: none;
+    height: 15vh;
 }
 
-.banner-overlay{
+.banner-overlay {
     background: none;
 }
-.titulo-banner{
-    color: var(--marron-claro)
+
+.banner-reservas {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 7.5%; /* Alineado con el 85% del contenedor central */
 }
-.filtros{
-    width:100%;
-    height: 15%;
+
+.titulo-banner {
+    color: var(--marron-oscuro);
+}
+
+.subtitulo-banner {
+    color: var(--marron-claro);
+    font-family: DejaVu Sans Mono, monospace;
+}
+
+.btn-nueva-reserva {
+    background-color: var(--verde-oscuro);
+    color: var(--verde-masclaro);
+    border: 2px solid var(--marron-oscuro);
+    padding: 1.2vh 1.8vw;
+    border-radius: 1vh;
+    font-family: DejaVu Sans Mono, monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.6vw;
+    transition: 0.2s;
+}
+
+.btn-nueva-reserva:hover {
+    background-color: var(--verde-lima);
+    transform: translateY(-2px);
+}
+
+.cont-der {
+    align-items: center;
     background-color: var(--verde-masclaro);
+    justify-content: flex-start;
+    padding-bottom: 3vh;
 }
-.cont-alquileres{
+
+/* --- BARRA DE FILTROS --- */
+.filtros {
+    width: 85%;
+    min-height: 9vh;
+    background-color: var(--verde-claro);
+    border: 2px solid var(--marron-oscuro);
+    border-radius: 1.4vh;
+    margin-bottom: 2vh;
+    padding: 1.2vh 1.5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1vw;
+    flex-wrap: wrap;
+}
+
+.grupo-filtro {
+    display: flex;
+    align-items: center;
+    background-color: var(--verde-masclaro);
+    border: 1px solid var(--marron-claro);
+    border-radius: 0.8vh;
+    padding: 0.8vh 1vw;
+    flex: 1;
+    min-width: 150px;
+}
+
+.grupo-filtro.buscador {
+    flex: 1.6;
+}
+
+.grupo-filtro i {
+    color: var(--marron-claro);
+    margin-right: 0.6vw;
+    font-size: 0.9rem;
+}
+
+.grupo-filtro input,
+.grupo-filtro select {
+    background: transparent;
+    border: none;
+    outline: none;
     width: 100%;
-    height: 85%;
-    background-color:  var(--verde-masclaro);
+    color: var(--marron-oscuro);
+    font-family: DejaVu Sans Mono, monospace;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.grupo-filtro input::placeholder {
+    color: var(--marron-claro);
+    opacity: 0.8;
+}
+
+.btn-limpiar {
+    background-color: var(--marron-claro);
+    color: var(--verde-masclaro);
+    border: none;
+    border-radius: 0.8vh;
+    padding: 1vh 1vw;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+
+.btn-limpiar:hover {
+    background-color: var(--marron-oscuro);
+}
+
+/* --- CONTENEDOR DE ALQUILERES --- */
+.cont-alquileres {
+    display: flex;
+    flex-direction: column;
+    width: 85%;
+    height: 67vh;
+    border-radius: 1.8vh;
+    background-color: var(--marron-claro);
+    border: 2px solid var(--marron-oscuro);
+    padding: 2vh 2.5vw;
+    gap: 1.2vh;
+    overflow-y: auto;
+    scrollbar-width: none;
 }
 
 .tarjeta-alq {
     border-radius: 1vh;
-    background-color: var(--marron-claro);
+    background-color: var(--verde-masclaro);
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.2vh 1.8vh;
-    border-left: 5px solid var(--verde-oscuro);
+    padding: 1.3vh 1.8vh;
+    border-left: 6px solid var(--verde-oscuro);
     transition: transform 0.2s;
 }
 
-.info-alq:hover {
+.tarjeta-alq:hover {
     transform: translateX(4px);
 }
 
@@ -39,6 +155,7 @@
     display: flex;
     align-items: center;
     gap: 1.2vw;
+    flex: 1.4;
 }
 
 .iconos-alq {
@@ -59,7 +176,7 @@
 .datos-cliente {
     display: flex;
     flex-direction: column;
-    gap: 0.3vh;
+    gap: 0.4vh;
 }
 
 .usuario {
@@ -69,9 +186,16 @@
     font-weight: 700;
 }
 
-.cabana-tag {
+.tags-fila {
+    display: flex;
+    gap: 0.5vw;
+    flex-wrap: wrap;
+}
+
+.cabana-tag,
+.pago-tag {
     font-family: DejaVu Sans Mono, monospace;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
     color: var(--verde-masclaro);
     background-color: var(--verde-lima);
@@ -84,11 +208,32 @@
     background-color: var(--marron-claro);
 }
 
-.alq-der {
+.cabana-tag.finalizada {
+    background-color: var(--marron-oscuro);
+    opacity: 0.85;
+}
+
+.pago-tag.pagado {
+    background-color: var(--verde-oscuro);
+}
+
+.pago-tag.senado {
+    background-color: var(--verde-claro);
+    color: var(--marron-oscuro);
+}
+
+.pago-tag.pendiente-pago {
+    background-color: transparent;
+    border: 1px solid var(--marron-oscuro);
+    color: var(--marron-oscuro);
+}
+
+.alq-centro {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 0.4vh;
+    flex: 1;
 }
 
 .descripcion {
@@ -103,4 +248,35 @@
     font-family: DejaVu Sans Mono, monospace;
     font-size: 1.1rem;
     font-weight: 800;
+}
+
+/* --- BOTONES DE ACCIÓN EN TARJETA --- */
+.alq-acciones {
+    display: flex;
+    gap: 0.5vw;
+    margin-left: 1.5vw;
+}
+
+.btn-accion {
+    width: 4vh;
+    height: 4vh;
+    border-radius: 0.7vh;
+    border: 1px solid var(--marron-claro);
+    background-color: var(--verde-claro);
+    color: var(--marron-oscuro);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.btn-accion:hover {
+    background-color: var(--verde-oscuro);
+    color: var(--verde-masclaro);
+}
+
+.btn-accion.eliminar:hover {
+    background-color: var(--marron-oscuro);
+    color: var(--verde-masclaro);
 }
