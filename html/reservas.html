@@ -281,13 +281,6 @@
                     <div class="selector-servicios-wrap">
                         <!-- DIV PRINCIPAL: burbujas agregadas + botón "+" -->
                         <div class="div-servicios" id="divServicios">
-                            <!-- Ejemplo de burbuja ya agregada (podés dejarlo vacío y que lo llene JS) -->
-                            <span class="burbuja-servicio" data-precio="12000">
-                                Servicio de Blanco
-                                <button type="button" class="btn-quitar-servicio" aria-label="Quitar Servicio de Blanco">
-                                    <i class="fa-solid fa-xmark"></i>
-                                </button>
-                            </span>
 
                             <!-- Botón "+" dentro del mismo div -->
                             <button type="button" class="btn-mas-servicio" id="btnAbrirMenuServicios" aria-expanded="false" title="Agregar servicio">
@@ -297,29 +290,13 @@
 
                         <!-- LISTA DESPLEGABLE DE SERVICIOS -->
                         <div class="menu-servicios" id="menuServicios">
-                            <button type="button" class="opcion-servicio" data-nombre="Servicio de Blanco" data-precio="12000">
-                                <span>Servicio de Blanco</span>
-                                <strong>+$12.000</strong>
-                            </button>
-                            <button type="button" class="opcion-servicio" data-nombre="Leña" data-precio="15000">
-                                <span>Leña</span>
-                                <strong>+$15.000</strong>
-                            </button>
-                            <button type="button" class="opcion-servicio" data-nombre="Desayuno" data-precio="20000">
-                                <span>Desayuno</span>
-                                <strong>+$20.000</strong>
-                            </button>
-                            <button type="button" class="opcion-servicio" data-nombre="Mascota" data-precio="18000">
-                                <span>Mascota</span>
-                                <strong>+$18.000</strong>
-                            </button>
                         </div>
                     </div>
                 </div>
 
                 <div class="resumen-montos">
                     <div class="monto-box">
-                        <span>Valor de la seña (30%)</span>
+                        <span>Valor de la seña (25%)</span>
                         <strong id="valorSena">$0</strong>
                     </div>
                     <div class="monto-box total">
@@ -336,6 +313,7 @@
         </div>
     </div>
     <script src="../js/main.js"></script>
-    <script src="../js/servicios.js"></script>
+    <script src="../js/popup-serv.js"></script>
+    <script src="../js/servicio_lista.js"></script>
 </body>
 </html>
