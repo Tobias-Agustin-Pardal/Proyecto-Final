@@ -11,7 +11,7 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding: 0 7.5%; /* Alineado con el 85% del contenedor central */
+    padding: 0 7.5%;
 }
 
 .titulo-banner {
