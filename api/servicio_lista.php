@@ -2,7 +2,7 @@
 require_once "conexion.php";
 
 try {
-    $sql = "SELECT id_servicio, nombre_servicio, precio_servicio FROM servicios ORDER BY nombre_servicio ASC";
+    $sql = "SELECT id_servicio, nombre_servicio, precio_servicio, descripcion FROM servicios ORDER BY nombre_servicio ASC";
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
     $servicios = $stmt->fetchAll();
