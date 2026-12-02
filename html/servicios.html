@@ -52,60 +52,101 @@
             </div>
 
             <main class="contenido-servicios">
-                <!-- FORMULARIO -->
-                <section class="panel-formulario">
-                    <div class="encabezado-panel">
-                        <div>
-                            <h2 id="tituloFormulario">Nuevo servicio</h2>
-                            <p>Completá los datos para incorporar un servicio</p>
-                        </div>
-                        <span class="icono-panel"><i class="fa-solid fa-concierge-bell campana"></i></span>
-                    </div>
-
-                    <form id="formServicio">
-                        <div class="campos-servicio">
-                            <div class="campo-servicio nombre-campo">
-                                <label for="nombreServicio">Nombre del servicio</label>
-                                <input type="text" id="nombreServicio" name="nombre" placeholder="Ej. Ropa de blanco" required maxlength="70">
+                <div class="fila-formularios">
+                    <!-- LADO IZQUIERDO: CREAR / EDITAR SERVICIO -->
+                    <section class="panel-formulario panel-servicio" id="panelServicio">
+                        <div class="encabezado-panel">
+                            <div>
+                                <h2 id="tituloFormulario">Nuevo servicio</h2>
+                                <p>Completá los datos para incorporar un servicio</p>
                             </div>
-
-                            <div class="campo-servicio precio-campo">
-                                <label for="precioServicio">Precio ($)</label>
-                                <input type="number" id="precioServicio" name="precio" placeholder="Ej. 15000" min="0" step="0.01" required>
-                            </div>
-
-                            <div class="campo-servicio descripcion-campo">
-                                <label for="descripcionServicio">Descripción</label>
-                                <textarea id="descripcionServicio" name="descripcion" placeholder="Describí brevemente en qué consiste el servicio..." rows="2" maxlength="220"></textarea>
-                            </div>
+                            <span class="icono-panel"><i class="fa-solid fa-concierge-bell campana"></i></span>
                         </div>
 
-                        <div class="acciones-formulario">
-                            <button type="button" class="btn-secundario" id="btnCancelarEdicion" hidden>Cancelar edición</button>
-                            <button type="submit" class="btn-primario" id="btnGuardarServicio">
-                                <i class="fa-solid fa-plus"></i> Agregar servicio
-                            </button>
+                        <form id="formServicio">
+                            <div class="campos-servicio">
+                                <div class="fila-superior-servicio">
+                                    <div class="campo-servicio nombre-campo">
+                                        <label for="nombreServicio">Nombre del servicio</label>
+                                        <input type="text" id="nombreServicio" name="nombre" placeholder="Ej. Ropa de blanco" required maxlength="70">
+                                    </div>
+
+                                    <div class="campo-servicio precio-campo">
+                                        <label for="precioServicio">Precio ($)</label>
+                                        <input type="number" id="precioServicio" name="precio" placeholder="Ej. 15000" min="0" step="0.01" required>
+                                    </div>
+                                </div>
+
+                                <div class="campo-servicio descripcion-campo">
+                                    <label for="descripcionServicio">Descripción</label>
+                                    <textarea id="descripcionServicio" name="descripcion" placeholder="Describí brevemente en qué consiste el servicio..." rows="2" maxlength="220"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="acciones-formulario">
+                                <button type="button" class="btn-secundario" id="btnCancelarEdicion" hidden>Cancelar edición</button>
+                                <button type="submit" class="btn-primario" id="btnGuardarServicio">
+                                    <i class="fa-solid fa-plus"></i> Agregar servicio
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- LADO DERECHO: CREAR DESCUENTO -->
+                    <section class="panel-formulario panel-descuento" id="panelDescuento">
+                        <div class="encabezado-panel">
+                            <div>
+                                <h2 id="tituloDescuento">Nuevo descuento</h2>
+                                <p>Configurá promos por temporada, como descuento de verano</p>
+                            </div>
+                            <span class="icono-panel"><i class="fa-solid fa-percent"></i></span>
                         </div>
-                    </form>
-                </section>
+
+                        <form id="formDescuento">
+                            <div class="campos-descuento">
+                                <div class="fila-superior-descuento">
+                                    <div class="campo-servicio">
+                                        <label for="nombreDescuento">Nombre del descuento</label>
+                                        <input type="text" id="nombreDescuento" placeholder="Ej. Descuento de verano" maxlength="70" required>
+                                    </div>
+
+                                    <div class="campo-servicio">
+                                        <label for="porcentajeDescuento">Porcentaje (%)</label>
+                                        <input type="number" id="porcentajeDescuento" min="1" max="100" step="0.01" placeholder="Ej. 15" required>
+                                    </div>
+                                </div>
+
+                                <div class="fila-fechas-descuento">
+                                    <selector-plazo id="mi-calendario"></selector-plazo>
+                                    <script src="../js/calendario.js"></script>
+                                </div>
+                            </div>
+
+                            <div class="acciones-formulario">
+                                <button type="submit" id="btnGuardarDescuento" class="btn-primario">
+                                    <i class="fa-solid fa-plus"></i> Crear descuento
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+                </div>
 
                 <!-- LISTADO DE SERVICIOS -->
                 <section class="panel-listado">
                     <div class="encabezado-listado">
                         <div>
-                            <h2>Servicios disponibles</h2>
-                            <p>Listado de servicios que se pueden agregar a una reserva</p>
+                            <h2>Servicios registrados</h2>
+                            <p>Listado actual disponible para asignar</p>
                         </div>
                         <span class="contador-servicios" id="contadorServicios">0 servicios</span>
                     </div>
 
-                    <div class="lista-servicios" id="listaServicios">
-                        <!-- Las tarjetas se generan desde servicios.js -->
-                    </div>
+                    <div class="lista-servicios" id="listaServicios"></div>
                 </section>
             </main>
         </div>
     </div>
+
     <script src="../js/main.js"></script>
     <script src="../js/servicios.js"></script>
 </body>
