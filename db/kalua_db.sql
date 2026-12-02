@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 01-12-2026 a las 04:43:18
+-- Tiempo de generación: 30-11-2026 a las 04:31:29
 -- Versión del servidor: 10.11.19-MariaDB
 -- Versión de PHP: 8.5.13
 
@@ -58,19 +58,6 @@ CREATE TABLE `cliente` (
   `mail_cliente` varchar(100) DEFAULT NULL,
   `telefono_cliente` varchar(20) DEFAULT NULL,
   `saldo` decimal(10,2) DEFAULT 0.00
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `descuentos`
---
-
-CREATE TABLE `descuentos` (
-  `id_descuento` int(11) NOT NULL,
-  `fecha_inicio` date NOT NULL,
-  `fecha_fin` date NOT NULL,
-  `porcentaje_desc` decimal(5,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -136,9 +123,15 @@ CREATE TABLE `reserva` (
 CREATE TABLE `servicios` (
   `id_servicio` int(11) NOT NULL,
   `nombre_servicio` varchar(100) NOT NULL,
-  `precio_servicio` decimal(10,2) NOT NULL,
-  `descripcion` varchar(255) DEFAULT NULL
+  `precio_servicio` decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `servicios`
+--
+
+INSERT INTO `servicios` (`id_servicio`, `nombre_servicio`, `precio_servicio`) VALUES
+(1, 'servicio de blanco', 10000.00);
 
 -- --------------------------------------------------------
 
@@ -177,12 +170,6 @@ ALTER TABLE `cabanas`
 ALTER TABLE `cliente`
   ADD PRIMARY KEY (`dni_cliente`),
   ADD UNIQUE KEY `mail_cliente` (`mail_cliente`);
-
---
--- Indices de la tabla `descuentos`
---
-ALTER TABLE `descuentos`
-  ADD PRIMARY KEY (`id_descuento`);
 
 --
 -- Indices de la tabla `metodo_pago`
@@ -235,12 +222,6 @@ ALTER TABLE `cabanas`
   MODIFY `id_cabana` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT de la tabla `descuentos`
---
-ALTER TABLE `descuentos`
-  MODIFY `id_descuento` int(11) NOT NULL AUTO_INCREMENT;
-
---
 -- AUTO_INCREMENT de la tabla `metodo_pago`
 --
 ALTER TABLE `metodo_pago`
@@ -262,7 +243,7 @@ ALTER TABLE `reserva`
 -- AUTO_INCREMENT de la tabla `servicios`
 --
 ALTER TABLE `servicios`
-  MODIFY `id_servicio` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id_servicio` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- Restricciones para tablas volcadas
