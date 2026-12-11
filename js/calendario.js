@@ -15,12 +15,12 @@ class SelectorPlazo extends HTMLElement {
                     display: inline-block; 
                     font-family: system-ui, -apple-system, sans-serif; 
                     position: relative;
-                    width: 100%; /* Permite que el componente ocupe todo el ancho si su contenedor lo requiere */
+                    width: 100%;
                 }
                 
                 /* Estilo del botón disparador */
                 .btn-disparador {
-                    width: 100%; /* Se adapta al contenedor en móviles */
+                    width: 100%;
                     box-sizing: border-box;
                     padding: 10px 16px;
                     background-color: var(--verde-masclaro);
@@ -44,16 +44,16 @@ class SelectorPlazo extends HTMLElement {
                     position: absolute;
                     top: 100%;
                     left: 50%;
-                    transform: translateX(-50%); /* Lo centra respecto al botón en pantallas chicas */
+                    transform: translateX(-50%);
                     margin-top: 8px;
-                    background: color-mix(in srgb, var(--verde-oscuro) 15%, #ffffff 85%); /* Ajustado para que las letras se lean sobre fondo claro */
+                    background: color-mix(in srgb, var(--verde-oscuro) 15%, #ffffff 85%);
                     backdrop-filter: blur(10px);
                     -webkit-backdrop-filter: blur(10px);
                     padding: 15px; 
                     border-radius: 8px; 
                     box-shadow: 0 10px 25px rgba(0,0,0,0.15); 
-                    width: 90vw; /* Usa el ancho de la pantalla en dispositivos móviles */
-                    max-width: 300px; /* Evita que se estire demasiado en PC */
+                    width: 90vw;
+                    max-width: 300px;
                     box-sizing: border-box;
                     z-index: 999;
                 }
@@ -137,25 +137,25 @@ class SelectorPlazo extends HTMLElement {
                 /* Ajustes específicos para pantallas medianas/grandes de escritorio */
                 @media (min-width: 480px) {
                     .btn-disparador {
-                        width: auto; /* El botón recupera su tamaño compacto original en PC */
+                        width: auto;
                     }
                     .calendario-dropdown {
                         left: 0;
-                        transform: none; /* Se alinea perfectamente a la izquierda del botón */
+                        transform: none;
                         width: 300px;
                     }
                 }
             </style>
             
             <!-- Botón que controla el despliegue -->
-            <button class="btn-disparador" id="btn-toggle">Seleccionar período</button>
+            <button type="button" class="btn-disparador" id="btn-toggle">Seleccionar período</button>
 
             <!-- Calendario Flotante -->
             <div class="calendario-dropdown" id="dropdown">
                 <div class="encabezado">
-                    <button id="btn-ant">&lt;</button>
+                    <button type="button" id="btn-ant">&lt;</button>
                     <span id="mes-año"></span>
-                    <button id="btn-sig">&gt;</button>
+                    <button type="button" id="btn-sig">&gt;</button>
                 </div>
                 <div class="dias-semana">
                     <div>Do</div><div>Lu</div><div>Ma</div><div>Mi</div><div>Ju</div><div>Vi</div><div>Sá</div>
@@ -164,7 +164,6 @@ class SelectorPlazo extends HTMLElement {
                 <div id="info" class="info-rango">Selecciona fecha de inicio</div>
             </div>
         `;
-
 
         const btnToggle = this.shadowRoot.getElementById("btn-toggle");
         const dropdown = this.shadowRoot.getElementById("dropdown");
@@ -185,9 +184,54 @@ class SelectorPlazo extends HTMLElement {
             e.stopPropagation();
         });
 
-        this.shadowRoot.getElementById("btn-ant").addEventListener("click", () => { this.fechaActual.setMonth(this.fechaActual.getMonth() - 1); this.renderizar(); });
-        this.shadowRoot.getElementById("btn-sig").addEventListener("click", () => { this.fechaActual.setMonth(this.fechaActual.getMonth() + 1); this.renderizar(); });
+        this.shadowRoot.getElementById("btn-ant").addEventListener("click", () => {
+            this.fechaActual.setMonth(this.fechaActual.getMonth() - 1);
+            this.renderizar();
+        });
 
+        this.shadowRoot.getElementById("btn-sig").addEventListener("click", () => {
+            this.fechaActual.setMonth(this.fechaActual.getMonth() + 1);
+            this.renderizar();
+        });
+
+        this.renderizar();
+    }
+
+    formatearFechaLocal(fecha) {
+        if (!(fecha instanceof Date) || isNaN(fecha.getTime())) return "";
+        var anio = fecha.getFullYear();
+        var mes = String(fecha.getMonth() + 1).padStart(2, "0");
+        var dia = String(fecha.getDate()).padStart(2, "0");
+        return anio + "-" + mes + "-" + dia;
+    }
+
+    limpiarPlazo() {
+        this.fechaInicio = null;
+        this.fechaFin = null;
+        var btnToggle = this.shadowRoot.getElementById("btn-toggle");
+        var elInfo = this.shadowRoot.getElementById("info");
+        if (btnToggle) btnToggle.textContent = "Seleccionar período";
+        if (elInfo) elInfo.textContent = "Selecciona fecha de inicio";
+        this.renderizar();
+    }
+
+    establecerPlazo(inicioStr, finStr) {
+        if (!inicioStr || !finStr) {
+            this.limpiarPlazo();
+            return;
+        }
+        var partesIni = inicioStr.split("-");
+        var partesFin = finStr.split("-");
+        this.fechaInicio = new Date(Number(partesIni[0]), Number(partesIni[1]) - 1, Number(partesIni[2]));
+        this.fechaFin = new Date(Number(partesFin[0]), Number(partesFin[1]) - 1, Number(partesFin[2]));
+        this.fechaActual = new Date(this.fechaInicio.getTime());
+
+        var btnToggle = this.shadowRoot.getElementById("btn-toggle");
+        var elInfo = this.shadowRoot.getElementById("info");
+        var textoInicio = this.fechaInicio.toLocaleDateString();
+        var textoFin = this.fechaFin.toLocaleDateString();
+        if (btnToggle) btnToggle.textContent = textoInicio + " - " + textoFin;
+        if (elInfo) elInfo.textContent = "Plazo: " + textoInicio + " al " + textoFin;
         this.renderizar();
     }
 
@@ -249,13 +293,13 @@ class SelectorPlazo extends HTMLElement {
                 // Actualiza el texto del botón principal para mostrar el rango seleccionado
                 btnToggle.textContent = `${textoInicio} - ${textoFin}`;
                 
-                // Opcional: Cierra el calendario automáticamente al terminar la selección
+                // Cierra el calendario automáticamente al terminar la selección
                 setTimeout(() => dropdown.classList.remove("visible"), 300);
 
                 this.dispatchEvent(new CustomEvent("plazo-cambiado", {
                     detail: {
-                        inicio: this.fechaInicio.toISOString().split('T')[0],
-                        fin: this.fechaFin.toISOString().split('T')[0]
+                        inicio: this.formatearFechaLocal(this.fechaInicio),
+                        fin: this.formatearFechaLocal(this.fechaFin)
                     },
                     bubbles: true
                 }));

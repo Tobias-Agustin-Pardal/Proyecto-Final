@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Movimientos — Kalua Gestión</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/movimientos.css">
+</head>
+<body>
+    <main class="contenedor-pagina">
+        <header class="encabezado-seccion">
+            <div>
+                <h1 class="titulo-pagina">Gestión de Movimientos</h1>
+                <p class="subtitulo-pagina">Registro y control de ingresos y egresos</p>
+            </div>
+            <button type="button" class="btn-primario" id="btnCrearMovimiento">
+                <i class="fa-solid fa-plus"></i>
+                <span>Crear Movimiento</span>
+            </button>
+        </header>
+
+        <section class="caja-movimientos" id="cajaMovimientos" aria-label="Listado de movimientos">
+            <div class="caja-movimientos-header">
+                <h2 class="titulo-caja">Movimientos registrados</h2>
+                <div class="filtros-tipo" role="group" aria-label="Filtrar por tipo de movimiento">
+                    <button type="button" class="btn-filtro activo" data-filtro="todos">Todos</button>
+                    <button type="button" class="btn-filtro" data-filtro="ingreso">Ingresos</button>
+                    <button type="button" class="btn-filtro" data-filtro="egreso">Egresos</button>
+                </div>
+            </div>
+
+            <div class="tabla-responsive">
+                <table class="tabla-movimientos">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Fecha y hora</th>
+                            <th>Tipo</th>
+                            <th>Seña</th>
+                            <th>Método</th>
+                            <th>Descripción</th>
+                            <th class="col-derecha">Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoTablaMovimientos">
+                        <tr>
+                            <td colspan="7" class="estado-vacio">Cargando movimientos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" id="modalCrearMovimiento" aria-hidden="true">
+        <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="tituloModalMovimiento">
+            <div class="modal-header">
+                <div>
+                    <h2 id="tituloModalMovimiento">Crear Movimiento</h2>
+                    <span class="modal-sub">Completá los datos del movimiento</span>
+                </div>
+                <button type="button" class="btn-cerrar-modal" id="btnCerrarModalMovimiento" aria-label="Cerrar ventana">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="formCrearMovimiento" class="modal-form">
+                <div class="fila-doble">
+                    <div class="campo">
+                        <label for="movFecha">Fecha y hora</label>
+                        <input type="datetime-local" id="movFecha" name="fecha_mov" required>
+                    </div>
+                    <div class="campo">
+                        <label for="movTipo">Tipo de movimiento</label>
+                        <select id="movTipo" name="tipo_mov" required>
+                            <option value="" disabled selected>Seleccionar...</option>
+                            <option value="ingreso">Ingreso</option>
+                            <option value="egreso">Egreso</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="fila-doble">
+                    <div class="campo">
+                        <label for="movMetodo">Método de pago</label>
+                        <select id="movMetodo" name="id_metodo" required>
+                            <option value="" disabled selected>Seleccionar...</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="movValor">Valor</label>
+                        <input type="number" id="movValor" name="valor" step="0.01" min="0.01" placeholder="0.00" required>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="movDescripcion">Descripción</label>
+                    <input type="text" id="movDescripcion" name="descripcion" maxlength="255" placeholder="Ej. Seña reserva cabaña / Compra insumos">
+                </div>
+
+                <div class="campo-check">
+                    <label class="check-label" for="movEsSena">
+                        <input type="checkbox" id="movEsSena" name="es_sena" value="1">
+                        <span>Corresponde a una seña</span>
+                    </label>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secundario" id="btnCancelarModalMovimiento">Cancelar</button>
+                    <button type="submit" class="btn-primario">Guardar Movimiento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="movimientos.js"></script>
+</body>
+</html>

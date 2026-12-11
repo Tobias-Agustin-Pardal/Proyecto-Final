@@ -30,6 +30,11 @@
                 </div>
 
                 <div class="opcion-iz">
+                    <i class="fa-solid fa-house-flag iconos"></i>
+                    <a href="./cabanas.html">Cabañas</a>
+                </div>
+
+                <div class="opcion-iz">
                     <i class="fa-solid fa-arrow-right-arrow-left iconos"></i>
                     <a href="./movimientos.html">Movimientos</a>
                 </div>
@@ -43,7 +48,6 @@
 
         <!-- CONTENIDO DERECHO -->
         <div class="cont-der">
-            <!-- BANNER LIMPIO CON ACCIÓN PRINCIPAL -->
             <div class="banner">
                 <div class="banner-overlay banner-reservas">
                     <div>
@@ -66,10 +70,6 @@
                 <div class="grupo-filtro">
                     <select id="filtroCabana">
                         <option value="todas">Todas las cabañas</option>
-                        <option value="1">Cabaña 1</option>
-                        <option value="2">Cabaña 2</option>
-                        <option value="3">Cabaña 3</option>
-                        <option value="4">Cabaña 4</option>
                     </select>
                 </div>
 
@@ -219,16 +219,6 @@
                         <label for="resCabana">Cabaña</label>
                         <select id="resCabana" name="cabana" required>
                             <option value="" disabled selected>Seleccionar...</option>
-                            <option value="1" data-precio-noche="75000">Cabaña 1 ($75.000/noche)</option>
-                            <option value="2" data-precio-noche="75000">Cabaña 2 ($75.000/noche)</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="resMetodoPago">Método de pago</label>
-                        <select id="resMetodoPago" name="metodo_pago" required>
-                            <option value="transferencia">Transferencia</option>
-                            <option value="efectivo">Efectivo</option>
                         </select>
                     </div>
                 </div>
@@ -314,6 +304,7 @@
     </div>
     <script src="../js/main.js"></script>
     <script src="../js/popup-serv.js"></script>
+    <script src="../js/reservas-lista.js"></script>
     <script src="../js/servicio_lista.js"></script>
 </body>
 </html>
