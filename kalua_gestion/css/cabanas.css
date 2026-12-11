@@ -1,0 +1,331 @@
+/* --- SECCIÓN CARRUSEL DE CABAÑAS --- */
+.carrusel-cabanas-seccion {
+    --tarjetas-visibles: 2;
+    --gap-carrusel: 1.8vw;
+
+    width: 85%;
+    height: 100%;
+    background-color: var(--marron-claro);
+    border: 2px solid var(--marron-oscuro);
+    border-radius: 1.8vh;
+    padding: 2.2vh 2.4vw 2.8vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8vh;
+    box-sizing: border-box;
+}
+
+.carrusel-controles {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1vw;
+    flex-shrink: 0;
+}
+
+.contador-cabanas {
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--verde-masclaro);
+    letter-spacing: 0.02em;
+}
+
+.botones-carrusel {
+    display: flex;
+    gap: 0.6vw;
+}
+
+.btn-carrusel {
+    width: 4.2vh;
+    height: 4.2vh;
+    border-radius: 0.8vh;
+    border: 1.5px solid var(--marron-oscuro);
+    background-color: var(--verde-masclaro);
+    color: var(--marron-oscuro);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.btn-carrusel:hover:not(:disabled) {
+    background-color: var(--verde-oscuro);
+    color: var(--verde-masclaro);
+    transform: translateY(-1px);
+}
+
+.btn-carrusel:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+/* --- VIEWPORT (2 TARJETAS VISIBLES) Y TRACK --- */
+.carrusel-viewport {
+    width: 100%;
+    height: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+    touch-action: pan-y pinch-zoom;
+}
+
+.carrusel-track {
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--gap-carrusel);
+    will-change: transform;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carrusel-track.sin-transicion {
+    transition: none;
+}
+
+/* --- TARJETA MINIMALISTA --- */
+.tarjeta-cabana {
+    flex: 0 0 calc((100% - ((var(--tarjetas-visibles) - 1) * var(--gap-carrusel))) / var(--tarjetas-visibles));
+    min-width: 0;
+    height: 100%;
+    background-color: var(--verde-masclaro);
+    border: 2px solid var(--marron-oscuro);
+    border-left: 6px solid var(--verde-oscuro);
+    border-radius: 1.4vh;
+    padding: 2.4vh 2vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2vh;
+    box-sizing: border-box;
+    user-select: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tarjeta-cabana:hover {
+    transform: translateY(-2px);
+}
+
+.tarjeta-cabana.estado-mantenimiento {
+    border-left-color: var(--amarillo);
+}
+
+.tarjeta-cabana.estado-inabilitado {
+    border-left-color: var(--rojo);
+    opacity: 0.60;
+}
+
+.cabana-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1vw;
+}
+
+.cabana-identidad {
+    display: flex;
+    align-items: center;
+    gap: 1vw;
+    min-width: 0;
+}
+
+.cabana-icono {
+    width: 5.2vh;
+    height: 5.2vh;
+    min-width: 5.2vh;
+    border-radius: 50%;
+    background-color: var(--verde-oscuro);
+    color: var(--verde-masclaro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "DejaVu Sans Mono", monospace;
+    font-weight: 800;
+    font-size: 0.95rem;
+}
+
+.cabana-titulos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25vh;
+    min-width: 0;
+}
+
+.cabana-codigo {
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--marron-claro);
+}
+
+.cabana-nombre {
+    margin: 0;
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--marron-oscuro);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- BLOQUE DE PRECIO LIMPIO --- */
+.cabana-cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4vh;
+    padding: 1.4vh 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.cabana-etiqueta-precio {
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--marron-claro);
+}
+
+.cabana-precio {
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--marron-oscuro);
+}
+
+/* --- BOTÓN CÍCLICO DE ESTADO --- */
+.cabana-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1vw;
+}
+
+.etiqueta-estado-actual {
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--marron-claro);
+}
+
+.btn-estado-cabana {
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.75vh 1.1vw;
+    border-radius: 0.8vh;
+    border: 1.5px solid var(--marron-oscuro);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5vw;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.btn-estado-cabana.estado-disponible {
+    background-color: var(--verde-lima);
+    color: var(--verde-masclaro);
+}
+
+.btn-estado-cabana.estado-mantenimiento {
+    background-color: var(--amarillo);
+    color: var(--marron-oscuro);
+}
+
+.btn-estado-cabana.estado-inabilitado {
+    background-color: var(--rojo);
+    color: var(--verde-masclaro);
+}
+
+.btn-estado-cabana:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(0.96);
+}
+
+.btn-estado-cabana:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-estado-cabana:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* --- ESTADO VACÍO --- */
+.carrusel-vacio {
+    width: 100%;
+    height: 100%;
+    padding: 4vh 2vw;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: var(--verde-masclaro);
+    border: 2px dashed var(--marron-oscuro);
+    border-radius: 1.2vh;
+    font-family: "DejaVu Sans Mono", monospace;
+    color: var(--marron-oscuro);
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .carrusel-cabanas-seccion {
+        --tarjetas-visibles: 1;
+        --gap-carrusel: 12px;
+        width: 92%;
+    }
+
+    .cabana-pie {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-estado-cabana {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+/* --- ACCIONES EN CABECERA DE TARJETA (EDITAR / BORRAR) --- */
+.cabana-acciones {
+    display: flex;
+    align-items: center;
+    gap: 0.45vw;
+    flex-shrink: 0;
+}
+
+.btn-accion-cabana {
+    width: 3.6vh;
+    height: 3.6vh;
+    border-radius: 0.7vh;
+    border: 1.5px solid var(--marron-oscuro);
+    background-color: var(--verde-claro);
+    color: var(--marron-oscuro);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.btn-accion-cabana:hover:not(:disabled) {
+    background-color: var(--verde-oscuro);
+    color: var(--verde-masclaro);
+    transform: translateY(-1px);
+}
+
+.btn-accion-cabana.borrar:hover:not(:disabled) {
+    background-color: var(--marron-oscuro);
+    color: var(--verde-masclaro);
+}
+
+.btn-accion-cabana:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
