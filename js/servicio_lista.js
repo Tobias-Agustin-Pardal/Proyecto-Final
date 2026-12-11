@@ -13,7 +13,7 @@ function buscarPadreConClase(elemento, claseBuscada) {
 function cargarServicios() {
     var menuServicios = document.getElementById("menuServicios");
 
-    fetch("/kalua_gestion/api/servicio_lista.php")
+    fetch("/kalua_gestion/api/servicio/servicio_lista.php")
         .then(function (response) {
             return response.json();
         })
@@ -45,6 +45,8 @@ function cargarServicios() {
             console.log("Fallo de red:", err);
         });
 }
+
+
 
 // Funciones globales para que reservas.js pueda limpiar o cerrar este menú
 window.cerrarMenuServicios = function () {
@@ -89,7 +91,9 @@ document.addEventListener("DOMContentLoaded", function () {
             var yaExiste = false;
 
             for (var i = 0; i < burbujasActuales.length; i++) {
-                if (burbujasActuales[i].getAttribute("data-nombre") === nombre) {
+                var burbujaId = burbujasActuales[i].getAttribute("data-id");
+                var burbujaNombre = burbujasActuales[i].getAttribute("data-nombre");
+                if (burbujaId === id || burbujaNombre === nombre) {
                     yaExiste = true;
                     break;
                 }

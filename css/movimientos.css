@@ -1,0 +1,136 @@
+.caja-movimientos-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.titulo-caja {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.filtros-tipo {
+    display: inline-flex;
+    gap: 6px;
+    background-color: var(--bg-input);
+    padding: 4px;
+    border-radius: var(--radio-md);
+    border: 1px solid var(--borde-suave);
+}
+
+.btn-filtro {
+    padding: 6px 12px;
+    background: transparent;
+    color: var(--texto-secundario);
+    border: none;
+    border-radius: 7px;
+    font-size: 0.84rem;
+}
+
+.btn-filtro.activo {
+    background-color: var(--bg-superficie-2);
+    color: var(--texto-principal);
+}
+
+.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-movimientos {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+.tabla-movimientos th,
+.tabla-movimientos td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--borde-suave);
+    font-size: 0.9rem;
+}
+
+.tabla-movimientos th {
+    color: var(--texto-secundario);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.tabla-movimientos tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.025);
+}
+
+.col-derecha {
+    text-align: right !important;
+}
+
+.estado-vacio {
+    text-align: center !important;
+    color: var(--texto-secundario);
+    padding: 28px 14px !important;
+}
+
+.badge-tipo {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.badge-ingreso {
+    background-color: var(--ingreso-bg);
+    color: var(--ingreso-txt);
+}
+
+.badge-egreso {
+    background-color: var(--egreso-bg);
+    color: var(--egreso-txt);
+}
+
+.badge-sena {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background-color: var(--sena-bg);
+    color: var(--sena-txt);
+}
+
+.monto-ingreso {
+    color: var(--ingreso-txt);
+    font-weight: 700;
+}
+
+.monto-egreso {
+    color: var(--egreso-txt);
+    font-weight: 700;
+}
+
+.campo-check {
+    padding-top: 2px;
+}
+
+.check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.check-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--acento);
+    cursor: pointer;
+}

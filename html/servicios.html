@@ -29,6 +29,12 @@
                 </div>
 
                 <div class="opcion-iz">
+                    <i class="fa-solid fa-house-flag iconos"></i>
+                    <a href="./cabanas.html">Cabañas</a>
+                </div>
+
+
+                <div class="opcion-iz">
                     <i class="fa-solid fa-arrow-right-arrow-left iconos"></i>
                     <a href="./movimientos.html">Movimientos</a>
                 </div>
@@ -112,17 +118,17 @@
 
                                     <div class="campo-servicio">
                                         <label for="porcentajeDescuento">Porcentaje (%)</label>
-                                        <input type="number" id="porcentajeDescuento" min="1" max="100" step="0.01" placeholder="Ej. 15" required>
+                                        <input type="number" id="porcentajeDescuento" min="0" max="100" step="0.1" placeholder="Ej. 15" required>
                                     </div>
                                 </div>
 
                                 <div class="fila-fechas-descuento">
                                     <selector-plazo id="mi-calendario"></selector-plazo>
-                                    <script src="../js/calendario.js"></script>
                                 </div>
                             </div>
 
                             <div class="acciones-formulario">
+                                <button type="button" class="btn-secundario" id="btnCancelarEdicionDescuento" hidden>Cancelar edición</button>
                                 <button type="submit" id="btnGuardarDescuento" class="btn-primario">
                                     <i class="fa-solid fa-plus"></i> Crear descuento
                                 </button>
@@ -131,22 +137,41 @@
                     </section>
                 </div>
 
-                <!-- LISTADO DE SERVICIOS -->
-                <section class="panel-listado">
-                    <div class="encabezado-listado">
-                        <div>
-                            <h2>Servicios registrados</h2>
-                            <p>Listado actual disponible para asignar</p>
+                <!-- FILA INFERIOR: DOS BLOQUES ALINEADOS CON LOS FORMULARIOS -->
+                <div class="fila-listados">
+                    <!-- LADO IZQUIERDO: SERVICIOS REGISTRADOS -->
+                    <section class="panel-listado panel-listado-servicios">
+                        <div class="encabezado-listado">
+                            <div>
+                                <h2>Servicios registrados</h2>
+                                <p>Listado actual disponible para asignar</p>
+                            </div>
+                            <span class="contador-servicios" id="contadorServicios">0 servicios</span>
                         </div>
-                        <span class="contador-servicios" id="contadorServicios">0 servicios</span>
-                    </div>
 
-                    <div class="lista-servicios" id="listaServicios"></div>
-                </section>
+                        <div class="lista-servicios" id="listaServicios"></div>
+                    </section>
+
+                    <!-- LADO DERECHO: DESCUENTOS REGISTRADOS -->
+                    <section class="panel-listado panel-listado-descuentos">
+                        <div class="encabezado-listado">
+                            <div>
+                                <h2>Descuentos registrados</h2>
+                                <p>Listado actual disponible para aplicar</p>
+                            </div>
+                            <span class="contador-servicios" id="contadorDescuentos">0 descuentos</span>
+                        </div>
+
+                        <div class="lista-servicios" id="listaDescuentos"></div>
+                    </section>
+                </div>
             </main>
         </div>
     </div>
-
+    
+    <script src="../js/calendario.js"></script>
+    <script src="../js/descuento.js"></script>
+    
     <script src="../js/main.js"></script>
     <script src="../js/servicios.js"></script>
 </body>
