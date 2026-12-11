@@ -1,0 +1,275 @@
+/* --- SECCIÓN PRINCIPAL Y BURBUJAS KPI --- */
+.main-sect {
+    flex: 1;
+    background-color: var(--verde-masclaro);
+    padding-bottom: 4vh;
+}
+
+.main-sect > .art-1 {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-around;
+    padding: 5vh 2vw 3vh 2vw;
+}
+
+.cont-burbuja {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.burbuja {
+    width: 18vh;
+    height: 18vh;
+    border-radius: 50%;
+    background-color: var(--marron-claro);
+    border: 4px solid var(--marron-oscuro);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(48, 33, 14, 0.25);
+    transition: transform 0.2s ease;
+}
+
+.burbuja:hover {
+    transform: translateY(-4px);
+}
+
+.int-burbuja {
+    color: var(--verde-masclaro);
+    font-size: 2.8rem;
+    font-family: DejaVu Sans Mono, monospace;
+    font-weight: bold;
+}
+
+.dinero {
+    font-size: 1.7rem;
+}
+
+.ext-burbuja {
+    color: var(--marron-oscuro);
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: DejaVu Sans Mono, monospace;
+    max-width: 11vw;
+    text-align: center;
+}
+
+/* --- SECCIÓN DE CONTENEDORES RESUMEN --- */
+.cont-res-sect {
+    width: 100%;
+    min-height: 62vh;
+    display: flex;
+    gap: 1.5vw;
+    padding: 2vh 2vw;
+}
+
+.contenedor {
+    border-radius: 1.2vh;
+    background-color: var(--verde-claro);
+    padding: 2.2vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(48, 33, 14, 0.12);
+}
+
+.header-contenedor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.8vh;
+    padding-bottom: 1vh;
+    border-bottom: 1px solid rgba(48, 33, 14, 0.2);
+}
+
+.header-contenedor h2 {
+    color: var(--marron-oscuro);
+    font-family: DejaVu Sans Mono, monospace;
+    font-size: 1.25rem;
+}
+
+.ver-mas {
+    color: var(--verde-oscuro);
+    font-family: DejaVu Sans Mono, monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.ver-mas:hover {
+    text-decoration: underline;
+}
+
+.cont-alq {
+    width: 68%;
+}
+
+.lista-alq {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4vh;
+    flex: 1;
+}
+
+.info-alq {
+    border-radius: 1vh;
+    background-color: var(--verde-masclaro);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2vh 1.8vh;
+    border-left: 5px solid var(--verde-oscuro);
+    transition: transform 0.2s;
+}
+
+.info-alq:hover {
+    transform: translateX(4px);
+}
+
+.alq-izq {
+    display: flex;
+    align-items: center;
+    gap: 1.2vw;
+}
+
+.iconos-alq {
+    height: 6vh;
+    width: 6vh;
+    min-width: 6vh;
+    border-radius: 50%;
+    background-color: var(--verde-oscuro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--verde-masclaro);
+    font-family: DejaVu Sans Mono, monospace;
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.datos-cliente {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3vh;
+}
+
+.usuario {
+    color: var(--marron-oscuro);
+    font-family: DejaVu Sans Mono, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.cabana-tag {
+    font-family: DejaVu Sans Mono, monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--verde-masclaro);
+    background-color: var(--verde-lima);
+    padding: 2px 8px;
+    border-radius: 4px;
+    width: fit-content;
+}
+
+.cabana-tag.pendiente {
+    background-color: var(--marron-claro);
+}
+
+.alq-der {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4vh;
+}
+
+.descripcion {
+    color: var(--marron-claro);
+    font-family: DejaVu Sans Mono, monospace;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.monto-alq {
+    color: var(--marron-oscuro);
+    font-family: DejaVu Sans Mono, monospace;
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+/* --- COLUMNA MOVIMIENTOS (30%) --- */
+.cont-mov {
+    width: 32%;
+}
+
+.lista-mov {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4vh;
+}
+
+.item-mov {
+    background-color: var(--verde-masclaro);
+    border-radius: 1vh;
+    padding: 1.3vh 1.5vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8vw;
+}
+
+.mov-icono {
+    width: 4.5vh;
+    height: 4.5vh;
+    min-width: 4.5vh;
+    border-radius: 0.8vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--verde-masclaro);
+    font-size: 0.95rem;
+}
+
+.mov-icono.ingreso {
+    background-color: var(--verde-lima);
+}
+
+.mov-icono.egreso {
+    background-color: var(--marron-claro);
+}
+
+.mov-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.2vh;
+}
+
+.mov-titulo {
+    color: var(--marron-oscuro);
+    font-family: DejaVu Sans Mono, monospace;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.mov-fecha {
+    color: var(--marron-claro);
+    font-family: DejaVu Sans Mono, monospace;
+    font-size: 0.8rem;
+}
+
+.mov-monto {
+    font-family: DejaVu Sans Mono, monospace;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.mov-monto.ingreso {
+    color: var(--verde-oscuro);
+}
+
+.mov-monto.egreso {
+    color: var(--marron-oscuro);
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalua_Reservas - Servicios</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/servicios.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+    <div class="pagina">
+        <!-- BARRA LATERAL -->
+        <div class="cont-iz">
+            <div class="cabecera-iz">
+                <span class="marca-simbolo"></span>
+            </div>
+
+            <div class="cont-opciones">
+                <div class="opcion-iz">
+                    <i class="fa-solid fa-house iconos"></i>
+                    <a href="../index.html">Inicio</a>
+                </div>
+
+                <div class="opcion-iz">
+                    <i class="fa-regular fa-calendar iconos"></i>
+                    <a href="./reservas.html">Reservas</a>
+                </div>
+
+                <div class="opcion-iz">
+                    <i class="fa-solid fa-house-flag iconos"></i>
+                    <a href="./cabanas.html">Cabañas</a>
+                </div>
+
+
+                <div class="opcion-iz">
+                    <i class="fa-solid fa-arrow-right-arrow-left iconos"></i>
+                    <a href="./movimientos.html">Movimientos</a>
+                </div>
+
+                <div class="opcion-iz activo">
+                    <i class="fa-solid fa-plus iconos"></i>
+                    <a href="./servicios.html">Servicios</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENIDO DERECHO -->
+        <div class="cont-der">
+            <div class="banner">
+                <div class="banner-overlay banner-servicios">
+                    <div>
+                        <h1 class="titulo-banner">Gestión de Servicios</h1>
+                        <span class="subtitulo-banner">Administrá los servicios adicionales de tus cabañas</span>
+                    </div>
+                </div>
+            </div>
+
+            <main class="contenido-servicios">
+                <div class="fila-formularios">
+                    <!-- LADO IZQUIERDO: CREAR / EDITAR SERVICIO -->
+                    <section class="panel-formulario panel-servicio" id="panelServicio">
+                        <div class="encabezado-panel">
+                            <div>
+                                <h2 id="tituloFormulario">Nuevo servicio</h2>
+                                <p>Completá los datos para incorporar un servicio</p>
+                            </div>
+                            <span class="icono-panel"><i class="fa-solid fa-concierge-bell campana"></i></span>
+                        </div>
+
+                        <form id="formServicio">
+                            <div class="campos-servicio">
+                                <div class="fila-superior-servicio">
+                                    <div class="campo-servicio nombre-campo">
+                                        <label for="nombreServicio">Nombre del servicio</label>
+                                        <input type="text" id="nombreServicio" name="nombre" placeholder="Ej. Ropa de blanco" required maxlength="70">
+                                    </div>
+
+                                    <div class="campo-servicio precio-campo">
+                                        <label for="precioServicio">Precio ($)</label>
+                                        <input type="number" id="precioServicio" name="precio" placeholder="Ej. 15000" min="0" step="0.01" required>
+                                    </div>
+                                </div>
+
+                                <div class="campo-servicio descripcion-campo">
+                                    <label for="descripcionServicio">Descripción</label>
+                                    <textarea id="descripcionServicio" name="descripcion" placeholder="Describí brevemente en qué consiste el servicio..." rows="2" maxlength="220"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="acciones-formulario">
+                                <button type="button" class="btn-secundario" id="btnCancelarEdicion" hidden>Cancelar edición</button>
+                                <button type="submit" class="btn-primario" id="btnGuardarServicio">
+                                    <i class="fa-solid fa-plus"></i> Agregar servicio
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- LADO DERECHO: CREAR DESCUENTO -->
+                    <section class="panel-formulario panel-descuento" id="panelDescuento">
+                        <div class="encabezado-panel">
+                            <div>
+                                <h2 id="tituloDescuento">Nuevo descuento</h2>
+                                <p>Configurá promos por temporada, como descuento de verano</p>
+                            </div>
+                            <span class="icono-panel"><i class="fa-solid fa-percent"></i></span>
+                        </div>
+
+                        <form id="formDescuento">
+                            <div class="campos-descuento">
+                                <div class="fila-superior-descuento">
+                                    <div class="campo-servicio">
+                                        <label for="nombreDescuento">Nombre del descuento</label>
+                                        <input type="text" id="nombreDescuento" placeholder="Ej. Descuento de verano" maxlength="70" required>
+                                    </div>
+
+                                    <div class="campo-servicio">
+                                        <label for="porcentajeDescuento">Porcentaje (%)</label>
+                                        <input type="number" id="porcentajeDescuento" min="0" max="100" step="0.1" placeholder="Ej. 15" required>
+                                    </div>
+                                </div>
+
+                                <div class="fila-fechas-descuento">
+                                    <selector-plazo id="mi-calendario"></selector-plazo>
+                                </div>
+                            </div>
+
+                            <div class="acciones-formulario">
+                                <button type="button" class="btn-secundario" id="btnCancelarEdicionDescuento" hidden>Cancelar edición</button>
+                                <button type="submit" id="btnGuardarDescuento" class="btn-primario">
+                                    <i class="fa-solid fa-plus"></i> Crear descuento
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+                </div>
+
+                <!-- FILA INFERIOR: DOS BLOQUES ALINEADOS CON LOS FORMULARIOS -->
+                <div class="fila-listados">
+                    <!-- LADO IZQUIERDO: SERVICIOS REGISTRADOS -->
+                    <section class="panel-listado panel-listado-servicios">
+                        <div class="encabezado-listado">
+                            <div>
+                                <h2>Servicios registrados</h2>
+                                <p>Listado actual disponible para asignar</p>
+                            </div>
+                            <span class="contador-servicios" id="contadorServicios">0 servicios</span>
+                        </div>
+
+                        <div class="lista-servicios" id="listaServicios"></div>
+                    </section>
+
+                    <!-- LADO DERECHO: DESCUENTOS REGISTRADOS -->
+                    <section class="panel-listado panel-listado-descuentos">
+                        <div class="encabezado-listado">
+                            <div>
+                                <h2>Descuentos registrados</h2>
+                                <p>Listado actual disponible para aplicar</p>
+                            </div>
+                            <span class="contador-servicios" id="contadorDescuentos">0 descuentos</span>
+                        </div>
+
+                        <div class="lista-servicios" id="listaDescuentos"></div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="../js/calendario.js"></script>
+    <script src="../js/descuento.js"></script>
+    
+    <script src="../js/main.js"></script>
+    <script src="../js/servicios.js"></script>
+</body>
+</html>

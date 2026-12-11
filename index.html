@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalua_Gestion</title>
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="pagina">
+        <!-- BARRA LATERAL -->
+        <div class="cont-iz">
+            <div class="cabecera-iz">
+                <span class="marca-simbolo"></span>
+            </div>
+            <div class="cont-opciones">
+                <div class="opcion-iz activo">
+                    <i class="fa-solid fa-house iconos"></i>
+                    <a href="#">Inicio</a>
+                </div>
+                <div class="opcion-iz">
+                    <i class="fa-regular fa-calendar iconos"></i>
+                    <a href="./html/reservas.html">Reservas</a>
+                </div>
+
+                <div class="opcion-iz">
+                    <i class="fa-solid fa-house-flag iconos"></i>
+                    <a href="./html/cabanas.html">Cabañas</a>
+                </div>
+
+
+                <div class="opcion-iz">
+                    <i class="fa-solid fa-arrow-right-arrow-left iconos"></i>
+                    <a href="./html/movimientos.html">Movimientos</a>
+                </div>
+
+                <div class="opcion-iz">
+                    <i class="fa-solid fa-plus iconos"></i>
+                    <a href="./html/servicios.html">Servicios</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="cont-der">
+            <div class="banner">
+                <div class="banner-overlay">
+                    <h1 class="titulo-banner">Panel Principal</h1>
+                    <span class="subtitulo-banner">Resumen general de cabañas</span>
+                </div>
+            </div>
+
+            <section class="main-sect">
+                <!-- INDICADORES DESTACADOS (KPIs) -->
+                <article class="art-1">
+                    <div class="cont-burbuja">
+                        <div class="burbuja">
+                            <span class="int-burbuja">2</span>
+                        </div>
+                        <span class="ext-burbuja">Cabañas Libres</span>
+                    </div>
+
+                    <div class="cont-burbuja">
+                        <div class="burbuja">
+                            <span class="int-burbuja">5</span>
+                        </div>
+                        <span class="ext-burbuja">Alquileres Pendientes</span>
+                    </div>
+
+                    <div class="cont-burbuja">
+                        <div class="burbuja">
+                            <span class="int-burbuja dinero">$845.000</span>
+                        </div>
+                        <span class="ext-burbuja">Ingresos del mes</span>
+                    </div>  
+                </article>
+
+                <!-- SECCIÓN DE RESUMEN -->
+                <section class="resumen-sect">
+                    <div class="cont-res-sect">
+                        
+                        <!-- COLUMNA IZQUIERDA: ALQUILERES DESTACADOS -->
+                        <div class="cont-alq contenedor">
+                            <div class="header-contenedor">
+                                <h2>Alquileres Activos y Próximos</h2>
+                                <a href="#" class="ver-mas">Ver todos →</a>
+                            </div>
+
+                            <div class="lista-alq">
+                                <div class="info-alq">
+                                    <div class="alq-izq">
+                                        <div class="iconos-alq">LM</div>
+                                        <div class="datos-cliente">
+                                            <span class="usuario">Lucas Martínez</span>
+                                            <span class="cabana-tag">Cabaña 1 • En curso</span>
+                                        </div>
+                                    </div>
+                                    <div class="alq-der">
+                                        <span class="descripcion">20/11/26 al 25/11/26 (5 días)</span>
+                                        <span class="monto-alq">$375.000</span>
+                                    </div>
+                                </div>
+
+                                <div class="info-alq">
+                                    <div class="alq-izq">
+                                        <div class="iconos-alq">PS</div>
+                                        <div class="datos-cliente">
+                                            <span class="usuario">Paula Sánchez</span>
+                                            <span class="cabana-tag">Cabaña 3 • En curso</span>
+                                        </div>
+                                    </div>
+                                    <div class="alq-der">
+                                        <span class="descripcion">21/11/26 al 24/11/26 (3 días)</span>
+                                        <span class="monto-alq">$225.000</span>
+                                    </div>
+                                </div>
+
+                                <div class="info-alq">
+                                    <div class="alq-izq">
+                                        <div class="iconos-alq">CS</div>
+                                        <div class="datos-cliente">
+                                            <span class="usuario">Cora Serodino</span>
+                                            <span class="cabana-tag">Cabaña 2 • Check-out hoy</span>
+                                        </div>
+                                    </div>
+                                    <div class="alq-der">
+                                        <span class="descripcion">22/11/26 al 24/11/26 (2 días)</span>
+                                        <span class="monto-alq">$150.000</span>
+                                    </div>
+                                </div>
+
+                                <div class="info-alq">
+                                    <div class="alq-izq">
+                                        <div class="iconos-alq">AP</div>
+                                        <div class="datos-cliente">
+                                            <span class="usuario">Andrés Pereyra</span>
+                                            <span class="cabana-tag pendiente">Cabaña 4 • Ingresa mañana</span>
+                                        </div>
+                                    </div>
+                                    <div class="alq-der">
+                                        <span class="descripcion">25/11/26 al 28/11/26 (3 días)</span>
+                                        <span class="monto-alq">$210.000</span>
+                                    </div>
+                                </div>
+
+                                <div class="info-alq">
+                                    <div class="alq-izq">
+                                        <div class="iconos-alq">MP</div>
+                                        <div class="datos-cliente">
+                                            <span class="usuario">Mariana Paz</span>
+                                            <span class="cabana-tag pendiente">Cabaña 1 • Próximo</span>
+                                        </div>
+                                    </div>
+                                    <div class="alq-der">
+                                        <span class="descripcion">27/11/26 al 30/11/26 (3 días)</span>
+                                        <span class="monto-alq">$240.000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- COLUMNA DERECHA: ÚLTIMOS MOVIMIENTOS -->
+                        <div class="cont-mov contenedor">
+                            <div class="header-contenedor">
+                                <h2>Últimos Movimientos</h2>
+                                <a href="#" class="ver-mas">Historial</a>
+                            </div>
+
+                            <div class="lista-mov">
+                                <div class="item-mov">
+                                    <div class="mov-icono ingreso">
+                                        <i class="fa-solid fa-arrow-down"></i>
+                                    </div>
+                                    <div class="mov-info">
+                                        <span class="mov-titulo">Seña Cabaña 1</span>
+                                        <span class="mov-fecha">Hoy, 14:30 • M. Paz</span>
+                                    </div>
+                                    <span class="mov-monto ingreso">+$120.000</span>
+                                </div>
+
+                                <div class="item-mov">
+                                    <div class="mov-icono egreso">
+                                        <i class="fa-solid fa-arrow-up"></i>
+                                    </div>
+                                    <div class="mov-info">
+                                        <span class="mov-titulo">Insumos Limpieza</span>
+                                        <span class="mov-fecha">Ayer • Mantenimiento</span>
+                                    </div>
+                                    <span class="mov-monto egreso">-$28.500</span>
+                                </div>
+
+                                <div class="item-mov">
+                                    <div class="mov-icono ingreso">
+                                        <i class="fa-solid fa-arrow-down"></i>
+                                    </div>
+                                    <div class="mov-info">
+                                        <span class="mov-titulo">Saldo Cabaña 2</span>
+                                        <span class="mov-fecha">22/11 • C. Serodino</span>
+                                    </div>
+                                    <span class="mov-monto ingreso">+$150.000</span>
+                                </div>
+
+                                <div class="item-mov">
+                                    <div class="mov-icono egreso">
+                                        <i class="fa-solid fa-arrow-up"></i>
+                                    </div>
+                                    <div class="mov-info">
+                                        <span class="mov-titulo">Arreglo Calefón</span>
+                                        <span class="mov-fecha">20/11 • Cabaña 4</span>
+                                    </div>
+                                    <span class="mov-monto egreso">-$45.000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+            </section>
+        </div>
+    </div>
+    <script src="./js/main.js"></script>
+</body>
+</html>
