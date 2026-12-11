@@ -3,57 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestión de Movimientos — Kalua Gestión</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>Kalua_Reservas - Movimientos</title>
+
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/movimientos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
-    <main class="contenedor-pagina">
-        <header class="encabezado-seccion">
-            <div>
-                <h1 class="titulo-pagina">Gestión de Movimientos</h1>
-                <p class="subtitulo-pagina">Registro y control de ingresos y egresos</p>
+    <div class="pagina">
+        <!-- BARRA LATERAL -->
+        <div class="cont-iz">
+            <div class="cabecera-iz">
+                <span class="marca-simbolo"></span>
             </div>
-            <button type="button" class="btn-primario" id="btnCrearMovimiento">
-                <i class="fa-solid fa-plus"></i>
-                <span>Crear Movimiento</span>
-            </button>
-        </header>
 
-        <section class="caja-movimientos" id="cajaMovimientos" aria-label="Listado de movimientos">
-            <div class="caja-movimientos-header">
-                <h2 class="titulo-caja">Movimientos registrados</h2>
-                <div class="filtros-tipo" role="group" aria-label="Filtrar por tipo de movimiento">
-                    <button type="button" class="btn-filtro activo" data-filtro="todos">Todos</button>
-                    <button type="button" class="btn-filtro" data-filtro="ingreso">Ingresos</button>
-                    <button type="button" class="btn-filtro" data-filtro="egreso">Egresos</button>
+            <div class="cont-opciones">
+                <div class="opcion-iz">
+                    <i class="fa-solid fa-house iconos"></i>
+                    <a href="../index.html">Inicio</a>
+                </div>
+
+                <div class="opcion-iz">
+                    <i class="fa-regular fa-calendar iconos"></i>
+                    <a href="./reservas.html">Reservas</a>
+                </div>
+
+                <div class="opcion-iz">
+                    <i class="fa-solid fa-house-flag iconos"></i>
+                    <a href="./cabanas.html">Cabañas</a>
+                </div>
+
+                <div class="opcion-iz activo">
+                    <i class="fa-solid fa-arrow-right-arrow-left iconos"></i>
+                    <a href="./movimientos.html">Movimientos</a>
+                </div>
+
+                <div class="opcion-iz">
+                    <i class="fa-solid fa-plus iconos"></i>
+                    <a href="./servicios.html">Servicios</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENIDO DERECHO -->
+        <div class="cont-der">
+            <div class="banner">
+                <div class="banner-overlay banner-movimientos">
+                    <div>
+                        <h1 class="titulo-banner">Gestión de Movimientos</h1>
+                        <span class="subtitulo-banner">Registrá y consultá todos los ingresos y egresos</span>
+                    </div>
                 </div>
             </div>
 
-            <div class="tabla-responsive">
-                <table class="tabla-movimientos">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Fecha y hora</th>
-                            <th>Tipo</th>
-                            <th>Seña</th>
-                            <th>Método</th>
-                            <th>Descripción</th>
-                            <th class="col-derecha">Valor</th>
-                        </tr>
-                    </thead>
-                    <tbody id="cuerpoTablaMovimientos">
-                        <tr>
-                            <td colspan="7" class="estado-vacio">Cargando movimientos...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    </main>
+            <main class="contenido-movimientos">
+                <div class="barra-acciones-movimientos">
+                    <button type="button" class="btn-primario" id="btnCrearMovimiento">
+                        <i class="fa-solid fa-plus"></i> Crear Movimiento
+                    </button>
+                </div>
 
+                <!-- CAJA PRINCIPAL DE MOVIMIENTOS -->
+                <section class="panel-listado caja-movimientos" id="cajaMovimientos">
+                    <div class="encabezado-listado">
+                        <div>
+                            <h2>Movimientos registrados</h2>
+                            <p>Todos los movimientos cargados en el sistema</p>
+                        </div>
+                        <div class="filtros-tipo" id="filtrosTipo">
+                            <button type="button" class="btn-filtro activo" data-filtro="todos">Todos</button>
+                            <button type="button" class="btn-filtro" data-filtro="ingreso">Ingresos</button>
+                            <button type="button" class="btn-filtro" data-filtro="egreso">Egresos</button>
+                        </div>
+                    </div>
+
+                    <div class="lista-movimientos" id="listaMovimientos"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- POPUP / MODAL CREAR MOVIMIENTO -->
     <div class="modal-backdrop" id="modalCrearMovimiento" aria-hidden="true">
         <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="tituloModalMovimiento">
             <div class="modal-header">
@@ -61,7 +91,7 @@
                     <h2 id="tituloModalMovimiento">Crear Movimiento</h2>
                     <span class="modal-sub">Completá los datos del movimiento</span>
                 </div>
-                <button type="button" class="btn-cerrar-modal" id="btnCerrarModalMovimiento" aria-label="Cerrar ventana">
+                <button type="button" class="btn-cerrar-modal" id="btnCerrarModalMovimiento" aria-label="Cerrar">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -72,6 +102,7 @@
                         <label for="movFecha">Fecha y hora</label>
                         <input type="datetime-local" id="movFecha" name="fecha_mov" required>
                     </div>
+
                     <div class="campo">
                         <label for="movTipo">Tipo de movimiento</label>
                         <select id="movTipo" name="tipo_mov" required>
@@ -89,32 +120,36 @@
                             <option value="" disabled selected>Seleccionar...</option>
                         </select>
                     </div>
+
                     <div class="campo">
-                        <label for="movValor">Valor</label>
-                        <input type="number" id="movValor" name="valor" step="0.01" min="0.01" placeholder="0.00" required>
+                        <label for="movValor">Valor ($)</label>
+                        <input type="number" id="movValor" name="valor" placeholder="Ej. 25000" min="0.01" step="0.01" required>
                     </div>
                 </div>
 
                 <div class="campo">
                     <label for="movDescripcion">Descripción</label>
-                    <input type="text" id="movDescripcion" name="descripcion" maxlength="255" placeholder="Ej. Seña reserva cabaña / Compra insumos">
+                    <input type="text" id="movDescripcion" name="descripcion" placeholder="Ej. Seña de reserva o compra de insumos" maxlength="255">
                 </div>
 
                 <div class="campo-check">
                     <label class="check-label" for="movEsSena">
                         <input type="checkbox" id="movEsSena" name="es_sena" value="1">
-                        <span>Corresponde a una seña</span>
+                        <span>Es seña</span>
                     </label>
                 </div>
 
                 <div class="modal-footer">
                     <button type="button" class="btn-secundario" id="btnCancelarModalMovimiento">Cancelar</button>
-                    <button type="submit" class="btn-primario">Guardar Movimiento</button>
+                    <button type="submit" class="btn-primario" id="btnGuardarMovimiento">
+                        <i class="fa-solid fa-check"></i> Guardar Movimiento
+                    </button>
                 </div>
             </form>
         </div>
     </div>
 
-    <script src="movimientos.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/movimientos.js"></script>
 </body>
 </html>
