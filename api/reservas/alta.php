@@ -2,7 +2,6 @@
 header("Content-Type: application/json; charset=utf-8");
 require_once __DIR__ . "/../conexion.php";
 
-// Ajustá este nombre si tu tabla se llama distinto (ej: descuentos)
 define("TABLA_DESCUENTO", "descuentos");
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -97,6 +96,38 @@ try {
         exit;
     }
 
+    // 1b. Verificar que no haya reservas vigentes (no canceladas ni finalizadas)
+    //     con fechas intermedias coincidentes en la misma cabaña
+    //     (Se dejan fecha_inicio y fecha_fin exactas como excepción por ahora)
+    $sqlSolape = "SELECT r.id_reserva
+                  FROM reserva r
+                  INNER JOIN asigna a ON a.id_reserva = r.id_reserva
+                  WHERE a.id_cabana = ?
+                    AND LOWER(TRIM(r.estado_reserva)) NOT IN ('cancelada', 'cancelado', 'baja', 'finalizada', 'finalizado')
+                    AND (
+                        (r.fecha_inicio > ? AND r.fecha_inicio < ?)
+                        OR (r.fecha_fin > ? AND r.fecha_fin < ?)
+                    )
+                  LIMIT 1";
+    $stmtSolape = $pdo->prepare($sqlSolape);
+    $stmtSolape->execute(array(
+        $idCabana,
+        $fechaInicio,
+        $fechaFin,
+        $fechaInicio,
+        $fechaFin
+    ));
+
+    if ($stmtSolape->fetch()) {
+        $pdo->rollBack();
+        http_response_code(409);
+        echo json_encode(array(
+            "ok" => false,
+            "error" => "Error, la fecha coincide con otra reserva"
+        ));
+        exit;
+    }
+
     // 2. Buscar cliente por dni_cliente o insertarlo si no existe
     $stmtCli = $pdo->prepare("SELECT dni_cliente FROM cliente WHERE dni_cliente = :dni LIMIT 1");
     $stmtCli->execute(array(":dni" => $dni));
@@ -133,18 +164,33 @@ try {
         ));
     }
 
-    // 3. Calcular subtotal de cabaña y servicios extras
+    // 3. Resolver servicios extras válidos y deduplicar por id_servicio
     $totalCabana = round($dias * (float) $cabana["valor_cabana"], 2);
+    $serviciosValidados = array();
     $totalServicios = 0.0;
 
     foreach ($servicios as $srv) {
         $idSrv = isset($srv["id_servicio"]) ? filter_var($srv["id_servicio"], FILTER_VALIDATE_INT) : false;
-        if ($idSrv !== false && $idSrv > 0) {
-            $qSrv = $pdo->prepare("SELECT precio_servicio FROM servicios WHERE id_servicio = :id");
+        if ($idSrv !== false && $idSrv > 0 && !isset($serviciosValidados[$idSrv])) {
+            $qSrv = $pdo->prepare("SELECT id_servicio, precio_servicio FROM servicios WHERE id_servicio = :id");
             $qSrv->execute(array(":id" => $idSrv));
             $filaSrv = $qSrv->fetch();
             if ($filaSrv) {
-                $totalServicios += (float) $filaSrv["precio_servicio"];
+                $precioSrv = round((float) $filaSrv["precio_servicio"], 2);
+                $fechaSrv = isset($srv["fecha"]) && preg_match("/^\d{4}-\d{2}-\d{2}$/", (string) $srv["fecha"])
+                    ? (string) $srv["fecha"]
+                    : date("Y-m-d");
+                $horaSrv = isset($srv["hora"]) && preg_match("/^\d{2}:\d{2}(:\d{2})?$/", (string) $srv["hora"])
+                    ? (strlen((string) $srv["hora"]) === 5 ? (string) $srv["hora"] . ":00" : (string) $srv["hora"])
+                    : date("H:i:s");
+
+                $serviciosValidados[$idSrv] = array(
+                    "id_servicio" => (int) $filaSrv["id_servicio"],
+                    "precio" => $precioSrv,
+                    "fecha" => $fechaSrv,
+                    "hora" => $horaSrv
+                );
+                $totalServicios += $precioSrv;
             }
         }
     }
@@ -226,6 +272,23 @@ try {
         ":precio" => $totalCabanaConDesc
     ));
 
+    // 7. Vincular servicios extras en tiene
+    if (!empty($serviciosValidados)) {
+        $insTiene = $pdo->prepare(
+            "INSERT INTO tiene (id_servicio, id_reserva, hora, fecha, precio)
+             VALUES (:id_servicio, :id_reserva, :hora, :fecha, :precio)"
+        );
+        foreach ($serviciosValidados as $srvItem) {
+            $insTiene->execute(array(
+                ":id_servicio" => $srvItem["id_servicio"],
+                ":id_reserva" => $idReserva,
+                ":hora" => $srvItem["hora"],
+                ":fecha" => $srvItem["fecha"],
+                ":precio" => $srvItem["precio"]
+            ));
+        }
+    }
+
     $pdo->commit();
 
     http_response_code(201);
@@ -238,6 +301,7 @@ try {
         "precio_cabana_sin_descuento" => $totalCabana,
         "monto_descuento" => $montoDescuento,
         "precio_cabana" => $totalCabanaConDesc,
+        "precio_servicios" => $totalServicios,
         "precio_total" => $precioTotal,
         "descuento" => $descuentoAplicado
     ));
@@ -248,6 +312,6 @@ try {
     http_response_code(500);
     echo json_encode(array(
         "ok" => false,
-        "error" => "No se pudo registrar la reserva"
+        "error" => "No se pudo registrar la reserva (línea " . $e->getLine() . "): " . $e->getMessage()
     ));
 }

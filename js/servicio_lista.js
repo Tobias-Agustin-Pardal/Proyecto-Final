@@ -46,9 +46,7 @@ function cargarServicios() {
         });
 }
 
-
-
-// Funciones globales para que reservas.js pueda limpiar o cerrar este menú
+// Funciones globales para que reservas.js / reservas-lista.js puedan limpiar, cerrar o rehidratar
 window.cerrarMenuServicios = function () {
     var menuServicios = document.getElementById("menuServicios");
     if (menuServicios) {
@@ -62,6 +60,44 @@ window.limpiarBurbujasServicios = function () {
     var burbujasRestantes = divServicios.querySelectorAll(".burbuja-servicio");
     for (var j = 0; j < burbujasRestantes.length; j++) {
         burbujasRestantes[j].remove();
+    }
+};
+
+window.agregarBurbujaServicio = function (srv) {
+    var divServicios = document.getElementById("divServicios");
+    var btnAbrirMenu = document.getElementById("btnAbrirMenuServicios");
+    if (!divServicios || !srv) return;
+
+    var id = String(srv.id_servicio ?? srv.id ?? "");
+    var nombre = String(srv.nombre_servicio ?? srv.nombre ?? "Servicio");
+    var precio = Number(srv.precio ?? srv.precio_servicio ?? 0) || 0;
+
+    if (!id) return;
+
+    var burbujasActuales = divServicios.getElementsByClassName("burbuja-servicio");
+    for (var i = 0; i < burbujasActuales.length; i++) {
+        var burbujaId = burbujasActuales[i].getAttribute("data-id");
+        var burbujaNombre = burbujasActuales[i].getAttribute("data-nombre");
+        if (burbujaId === id || burbujaNombre === nombre) {
+            return;
+        }
+    }
+
+    var burbuja = document.createElement("span");
+    burbuja.className = "burbuja-servicio";
+    burbuja.setAttribute("data-id", id);
+    burbuja.setAttribute("data-nombre", nombre);
+    burbuja.setAttribute("data-precio", precio);
+    burbuja.innerHTML =
+        nombre +
+        ' <button type="button" class="btn-quitar-servicio" aria-label="Quitar ' +
+        nombre +
+        '"><i class="fa-solid fa-xmark"></i></button>';
+
+    if (btnAbrirMenu && btnAbrirMenu.parentNode === divServicios) {
+        divServicios.insertBefore(burbuja, btnAbrirMenu);
+    } else {
+        divServicios.appendChild(burbuja);
     }
 };
 
@@ -87,34 +123,15 @@ document.addEventListener("DOMContentLoaded", function () {
             var id = opcionSrv.getAttribute("data-id");
             var nombre = opcionSrv.getAttribute("data-nombre");
             var precio = Number(opcionSrv.getAttribute("data-precio")) || 0;
-            var burbujasActuales = divServicios.getElementsByClassName("burbuja-servicio");
-            var yaExiste = false;
 
-            for (var i = 0; i < burbujasActuales.length; i++) {
-                var burbujaId = burbujasActuales[i].getAttribute("data-id");
-                var burbujaNombre = burbujasActuales[i].getAttribute("data-nombre");
-                if (burbujaId === id || burbujaNombre === nombre) {
-                    yaExiste = true;
-                    break;
-                }
-            }
+            window.agregarBurbujaServicio({
+                id_servicio: id,
+                nombre_servicio: nombre,
+                precio_servicio: precio
+            });
 
-            if (!yaExiste) {
-                var burbuja = document.createElement("span");
-                burbuja.className = "burbuja-servicio";
-                burbuja.setAttribute("data-id", id);
-                burbuja.setAttribute("data-nombre", nombre);
-                burbuja.setAttribute("data-precio", precio);
-                burbuja.innerHTML =
-                    nombre +
-                    ' <button type="button" class="btn-quitar-servicio" aria-label="Quitar ' +
-                    nombre +
-                    '"><i class="fa-solid fa-xmark"></i></button>';
-
-                divServicios.insertBefore(burbuja, document.getElementById("btnAbrirMenuServicios"));
-                if (typeof window.recalcularMontos === "function") {
-                    window.recalcularMontos();
-                }
+            if (typeof window.recalcularMontos === "function") {
+                window.recalcularMontos();
             }
 
             menuServicios.classList.remove("abierto");

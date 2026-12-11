@@ -20,7 +20,7 @@ $nombre = trim($data["nombre_cabana"] ?? "");
 $valor = isset($data["valor_cabana"]) ? filter_var($data["valor_cabana"], FILTER_VALIDATE_FLOAT) : false;
 $estado = strtolower(trim($data["estado_cabana"] ?? "disponible"));
 
-$estadosPermitidos = array("disponible", "mantenimiento", "inactiva");
+$estadosPermitidos = array("disponible", "mantenimiento", "inabilitado");
 
 if ($nombre === "" || mb_strlen($nombre) > 100) {
     http_response_code(400);

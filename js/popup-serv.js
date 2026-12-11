@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
     var API_CABANAS_LISTA = "/kalua_gestion/api/cabana/cabana_lista.php";
     var API_RESERVA_ALTA = "/kalua_gestion/api/reservas/alta.php";
+    var API_RESERVA_MODIFICAR = "/kalua_gestion/api/reservas/modificar.php";
     var API_DESCUENTO_VIGENTE = "/kalua_gestion/api/descuento/descuento_vigente.php";
     var API_BUSCAR_CLIENTE = "/kalua_gestion/api/cliente/buscar_cliente.php";
 
@@ -9,6 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var btnCerrar = document.getElementById("btnCerrarModal");
     var btnCancelar = document.getElementById("btnCancelarModal");
     var form = document.getElementById("formNuevaReserva");
+    var tituloModal = document.getElementById("tituloModalReserva");
 
     var selectCabana = document.getElementById("resCabana");
     var inputNombre = document.getElementById("resNombre");
@@ -34,6 +36,22 @@ document.addEventListener("DOMContentLoaded", function () {
     var consultaSeq = 0;
     var telTimer = null;
     var telSeq = 0;
+
+    function limpiarModoEdicion() {
+        if (!form) return;
+        form.removeAttribute("data-edit-id");
+        form.removeAttribute("data-edit-estado");
+        if (tituloModal) {
+            tituloModal.textContent = "Nueva Reserva";
+        }
+    }
+
+    function obtenerIdEdicion() {
+        if (!form) return null;
+        var raw = form.getAttribute("data-edit-id");
+        var num = Number(raw);
+        return raw && num > 0 ? num : null;
+    }
 
     // Lista scrolleable desplegable para teléfonos de clientes
     var listaTelefonos = document.createElement("div");
@@ -312,11 +330,14 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    function cargarCabanasSelect() {
-        var seleccionPrevia = selectCabana.value;
+    window.cargarCabanasSelect = function (idPreseleccionado) {
+        var seleccionPrevia = idPreseleccionado !== undefined && idPreseleccionado !== null && idPreseleccionado !== ""
+            ? String(idPreseleccionado)
+            : selectCabana.value;
+        var esEdicion = Boolean(obtenerIdEdicion());
         selectCabana.innerHTML = '<option value="" disabled selected>Cargando cabañas...</option>';
 
-        fetch(API_CABANAS_LISTA)
+        return fetch(API_CABANAS_LISTA)
             .then(function (resp) {
                 return resp.text().then(function (texto) {
                     var data = null;
@@ -348,6 +369,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 for (var i = 0; i < res.data.cabanas.length; i++) {
                     var cab = res.data.cabanas[i];
                     var estado = String(cab.estado_cabana || "disponible").toLowerCase().trim();
+                    var esLaActual = String(cab.id_cabana) === String(seleccionPrevia);
                     var opt = document.createElement("option");
                     opt.value = cab.id_cabana;
                     opt.setAttribute("data-precio-noche", cab.valor_cabana);
@@ -360,9 +382,10 @@ document.addEventListener("DOMContentLoaded", function () {
                         "/noche)" +
                         sufijoEstado;
 
-                    if (estado !== "disponible") {
+                    if (estado !== "disponible" && !(esEdicion && esLaActual)) {
                         opt.disabled = true;
-                    } else if (String(cab.id_cabana) === String(seleccionPrevia)) {
+                    }
+                    if (esLaActual) {
                         opt.selected = true;
                     }
 
@@ -375,19 +398,25 @@ document.addEventListener("DOMContentLoaded", function () {
                 console.error("Error en cargarCabanasSelect:", err);
                 selectCabana.innerHTML = '<option value="" disabled selected>Error al cargar cabañas</option>';
             });
-    }
+    };
 
     function abrirModal() {
+        limpiarModoEdicion();
+        if (form) form.reset();
+        if (typeof window.limpiarBurbujasServicios === "function") {
+            window.limpiarBurbujasServicios();
+        }
         descuentoActual = null;
         cerrarListaTelefonos();
         modal.classList.add("activo");
         modal.setAttribute("aria-hidden", "false");
-        cargarCabanasSelect();
+        window.cargarCabanasSelect();
         window.recalcularMontos();
     }
 
     function cerrarModal() {
         cerrarListaTelefonos();
+        limpiarModoEdicion();
         modal.classList.remove("activo");
         modal.setAttribute("aria-hidden", "true");
         if (typeof window.cargarReservas === "function") {
@@ -418,8 +447,104 @@ document.addEventListener("DOMContentLoaded", function () {
     selectCabana.addEventListener("change", function () {
         window.refrescarVistaPrevia();
     });
-    if (inputDesde) inputDesde.addEventListener("change", window.recalcularMontos);
-    if (inputHasta) inputHasta.addEventListener("change", window.recalcularMontos);
+
+    if (inputDesde) {
+        inputDesde.addEventListener("change", window.recalcularMontos);
+    }
+
+    if (inputHasta) {
+        inputHasta.addEventListener("change", window.recalcularMontos);
+    }
+
+    function enviarFormularioReserva() {
+        var serviciosSeleccionados = [];
+        if (divServicios) {
+            var burbujas = divServicios.querySelectorAll(".burbuja-servicio");
+            for (var i = 0; i < burbujas.length; i++) {
+                serviciosSeleccionados.push({
+                    id_servicio: Number(burbujas[i].getAttribute("data-id")),
+                    nombre: burbujas[i].getAttribute("data-nombre"),
+                    precio: Number(burbujas[i].getAttribute("data-precio")) || 0
+                });
+            }
+        }
+
+        var idEdicion = obtenerIdEdicion();
+        var esEdicion = Boolean(idEdicion);
+        var urlDestino = esEdicion ? API_RESERVA_MODIFICAR : API_RESERVA_ALTA;
+        var estadoEnvio = esEdicion
+            ? (form.getAttribute("data-edit-estado") || "pendiente")
+            : "pendiente";
+
+        var payload = {
+            id_cabana: Number(selectCabana.value),
+            cliente: {
+                nombre: inputNombre ? inputNombre.value.trim() : "",
+                apellido: inputApellido ? inputApellido.value.trim() : "",
+                dni: inputDni ? inputDni.value.trim() : "",
+                telefono: inputTelefono ? inputTelefono.value.trim() : "",
+                mail: inputMail ? inputMail.value.trim() : ""
+            },
+            fecha_desde: inputDesde ? inputDesde.value : "",
+            fecha_hasta: inputHasta ? inputHasta.value : "",
+            estado_reserva: estadoEnvio,
+            servicios: serviciosSeleccionados
+        };
+
+        if (esEdicion) {
+            payload.id_reserva = idEdicion;
+        }
+
+        var btnSubmit = form.querySelector('button[type="submit"]');
+        if (btnSubmit) btnSubmit.disabled = true;
+
+        fetch(urlDestino, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        })
+            .then(function (resp) {
+                return resp.text().then(function (texto) {
+                    var data = null;
+                    try {
+                        data = JSON.parse(texto);
+                    } catch (errJson) {
+                        throw new Error("Respuesta no JSON del servidor: " + texto.slice(0, 160));
+                    }
+                    return { okHttp: resp.ok, data: data };
+                });
+            })
+            .then(function (res) {
+                if (!res.okHttp || !res.data || !res.data.ok) {
+                    throw new Error(
+                        (res.data && res.data.error) ||
+                        (esEdicion ? "No se pudo modificar la reserva" : "No se pudo registrar la reserva")
+                    );
+                }
+
+                descuentoActual = null;
+                cerrarListaTelefonos();
+                form.reset();
+                if (typeof window.limpiarBurbujasServicios === "function") {
+                    window.limpiarBurbujasServicios();
+                }
+                window.recalcularMontos();
+                cerrarModal();
+                alert(
+                    esEdicion
+                        ? "Reserva #" + (res.data.id_reserva || idEdicion) + " actualizada correctamente."
+                        : "Reserva #" + res.data.id_reserva + " registrada correctamente."
+                );
+            })
+            .catch(function (err) {
+                alert(err.message || "Error al guardar la reserva");
+            })
+            .finally(function () {
+                if (btnSubmit) btnSubmit.disabled = false;
+            });
+    }
 
     if (form) {
         form.addEventListener("submit", function (e) {
@@ -435,77 +560,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            var serviciosSeleccionados = [];
-            if (divServicios) {
-                var burbujas = divServicios.querySelectorAll(".burbuja-servicio");
-                for (var i = 0; i < burbujas.length; i++) {
-                    serviciosSeleccionados.push({
-                        id_servicio: Number(burbujas[i].getAttribute("data-id")),
-                        nombre: burbujas[i].getAttribute("data-nombre"),
-                        precio: Number(burbujas[i].getAttribute("data-precio")) || 0
-                    });
-                }
-            }
-
-            var payload = {
-                id_cabana: Number(selectCabana.value),
-                cliente: {
-                    nombre: inputNombre ? inputNombre.value.trim() : "",
-                    apellido: inputApellido ? inputApellido.value.trim() : "",
-                    dni: inputDni ? inputDni.value.trim() : "",
-                    telefono: inputTelefono ? inputTelefono.value.trim() : "",
-                    mail: inputMail ? inputMail.value.trim() : ""
-                },
-                fecha_desde: inputDesde ? inputDesde.value : "",
-                fecha_hasta: inputHasta ? inputHasta.value : "",
-                estado_reserva: "pendiente",
-                servicios: serviciosSeleccionados
-            };
-
-            var btnSubmit = form.querySelector('button[type="submit"]');
-            if (btnSubmit) btnSubmit.disabled = true;
-
-            fetch(API_RESERVA_ALTA, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(payload)
-            })
-                .then(function (resp) {
-                    return resp.text().then(function (texto) {
-                        var data = null;
-                        try {
-                            data = JSON.parse(texto);
-                        } catch (errJson) {
-                            throw new Error("Respuesta no JSON del servidor: " + texto.slice(0, 160));
-                        }
-                        return { okHttp: resp.ok, data: data };
-                    });
-                })
-                .then(function (res) {
-                    if (!res.okHttp || !res.data || !res.data.ok) {
-                        throw new Error((res.data && res.data.error) || "No se pudo registrar la reserva");
-                    }
-
-                    descuentoActual = null;
-                    cerrarListaTelefonos();
-                    form.reset();
-                    if (typeof window.limpiarBurbujasServicios === "function") {
-                        window.limpiarBurbujasServicios();
-                    }
-                    window.recalcularMontos();
-                    cerrarModal();
-                    alert("Reserva #" + res.data.id_reserva + " registrada correctamente.");
-                })
-                .catch(function (err) {
-                    alert(err.message || "Error al registrar la reserva");
-                })
-                .finally(function () {
-                    if (btnSubmit) btnSubmit.disabled = false;
-                });
+            enviarFormularioReserva();
         });
     }
 
-    cargarCabanasSelect();
+    window.cargarCabanasSelect();
 });
