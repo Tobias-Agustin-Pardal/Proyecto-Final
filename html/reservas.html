@@ -79,6 +79,7 @@
                         <option value="curso">En curso</option>
                         <option value="pendiente">Pendiente / Próxima</option>
                         <option value="finalizada">Finalizada</option>
+                        <option value="cancelada">Cancelada</option>
                     </select>
                 </div>
 
@@ -252,19 +253,30 @@
 
                 <div class="fila-fechas">
                     <div class="campo">
-                        <label for="resFechaDesde">Desde</label>
+                        <label for="resFechaDesde">Fecha de entrada</label>
                         <input type="date" id="resFechaDesde" name="fecha_desde" required>
                     </div>
+
                     <div class="campo">
-                        <label for="resFechaHasta">Hasta</label>
+                        <label for="resHoraDesde">Hora de entrada</label>
+                        <input type="time" id="resHoraDesde" name="hora_desde" value="14:00" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="resFechaHasta">Fecha de salida</label>
                         <input type="date" id="resFechaHasta" name="fecha_hasta" required>
                     </div>
+
+                    <div class="campo">
+                        <label for="resHoraHasta">Hora de salida</label>
+                        <input type="time" id="resHoraHasta" name="hora_hasta" value="10:00" required>
+                    </div>
+
                     <div class="badge-dias" id="badgeDias">
                         <span class="num-dias">0</span>
                         <span class="txt-dias">días</span>
                     </div>
                 </div>
-
                 <div class="campo bloque-servicios">
                     <span class="etiqueta-bloque">Servicios extras</span>
 

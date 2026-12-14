@@ -5,6 +5,7 @@ require_once __DIR__ . "/../conexion.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "GET") {
     http_response_code(405);
+
     echo json_encode(array(
         "ok" => false,
         "error" => "Método no permitido"
@@ -16,19 +17,26 @@ $idCabana = isset($_GET["id_cabana"])
     ? filter_var($_GET["id_cabana"], FILTER_VALIDATE_INT)
     : 0;
 
+$idReserva = isset($_GET["id_reserva"])
+    ? filter_var($_GET["id_reserva"], FILTER_VALIDATE_INT)
+    : 0;
+
 $fechaInicio = trim($_GET["fecha_desde"] ?? ($_GET["fecha_inicio"] ?? ""));
 $fechaFin = trim($_GET["fecha_hasta"] ?? ($_GET["fecha_fin"] ?? ""));
 
-$dInicio = DateTime::createFromFormat("Y-m-d", $fechaInicio);
-$dFin = DateTime::createFromFormat("Y-m-d", $fechaFin);
+// Convertimos las fechas y horarios
+$dInicio = DateTime::createFromFormat("!Y-m-d H:i:s", $fechaInicio);
+$dFin = DateTime::createFromFormat("!Y-m-d H:i:s", $fechaFin);
 
 if (
     !$idCabana ||
     $idCabana <= 0 ||
+    ($idReserva === false) ||
+    $idReserva < 0 ||
     !$dInicio ||
     !$dFin ||
-    $dInicio->format("Y-m-d") !== $fechaInicio ||
-    $dFin->format("Y-m-d") !== $fechaFin ||
+    $dInicio->format("Y-m-d H:i:s") !== $fechaInicio ||
+    $dFin->format("Y-m-d H:i:s") !== $fechaFin ||
     $dFin <= $dInicio
 ) {
     echo json_encode(array(
@@ -40,9 +48,6 @@ if (
 }
 
 try {
-
-    // Busca cualquier superposición entre las fechas
-    // de la nueva reserva y las reservas existentes.
 
     $sql = "SELECT
                 r.id_reserva,
@@ -63,20 +68,31 @@ try {
                       'finalizado'
                   )
 
-              AND r.fecha_inicio <= :fecha_hasta
-              AND r.fecha_fin >= :fecha_desde
+              AND r.fecha_inicio < :fecha_hasta
+              AND r.fecha_fin > :fecha_desde";
 
-            LIMIT 1";
+    // Si estamos modificando, ignoramos la reserva actual.
+    if ($idReserva > 0) {
+        $sql .= " AND r.id_reserva <> :id_reserva";
+    }
+
+    $sql .= " LIMIT 1";
 
     $stmt = $pdo->prepare($sql);
 
-    $stmt->execute(array(
+    $parametros = array(
         ":id_cabana" => $idCabana,
         ":fecha_desde" => $fechaInicio,
         ":fecha_hasta" => $fechaFin
-    ));
+    );
 
-    $fila = $stmt->fetch();
+    if ($idReserva > 0) {
+        $parametros[":id_reserva"] = $idReserva;
+    }
+
+    $stmt->execute($parametros);
+
+    $fila = $stmt->fetch(PDO::FETCH_ASSOC);
 
     $coincide = (bool) $fila;
 

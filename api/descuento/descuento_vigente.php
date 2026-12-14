@@ -35,7 +35,7 @@ if ($dias <= 2) {
 }
 
 try {
-    $sql = "SELECT id_descuento, nombre_descuento, porcentaje_desc, fecha_inicio, fecha_fin
+    $sql = "SELECT id_descuento, nombrenombre_descuento, porcentaje_desc, fecha_inicio, fecha_fin
             FROM " . TABLA_DESCUENTOS . "
             WHERE fecha_inicio < :fecha_fin
               AND fecha_fin > :fecha_inicio";

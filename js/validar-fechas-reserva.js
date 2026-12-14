@@ -1,12 +1,21 @@
+
 (function () {
     var API_VERIFICAR_FECHA = "/kalua_gestion/api/reservas/verificar_fecha.php";
 
     var form = document.getElementById("formNuevaReserva");
     var selectCabana = document.getElementById("resCabana");
+
     var inputDesde = document.getElementById("resFechaDesde");
     var inputHasta = document.getElementById("resFechaHasta");
 
-    if (!form || !selectCabana || !inputDesde || !inputHasta) return;
+    var inputHoraDesde = document.getElementById("resHoraDesde");
+    var inputHoraHasta = document.getElementById("resHoraHasta");
+
+    if (
+        !form || !selectCabana ||
+        !inputDesde || !inputHasta ||
+        !inputHoraDesde || !inputHoraHasta
+    ) return;
 
     var seqConsulta = 0;
     var ultimaAlertaClave = "";
@@ -17,91 +26,147 @@
         return Boolean(raw && Number(raw) > 0);
     }
 
+    function obtenerIdReserva() {
+        return esModoEdicion()
+            ? Number(form.getAttribute("data-edit-id"))
+            : 0;
+    }
+
+    function obtenerFechas() {
+        if (
+            !inputDesde.value ||
+            !inputHasta.value ||
+            !inputHoraDesde.value ||
+            !inputHoraHasta.value
+        ) {
+            return null;
+        }
+
+        var desde = inputDesde.value + " " + inputHoraDesde.value + ":00";
+        var hasta = inputHasta.value + " " + inputHoraHasta.value + ":00";
+
+        return { desde: desde, hasta: hasta };
+    }
+
     function consultarChoque(mostrarAlerta) {
-        if (esModoEdicion()) return Promise.resolve(false);
-
         var idCab = selectCabana.value;
-        var desde = inputDesde.value;
-        var hasta = inputHasta.value;
+        var fechas = obtenerFechas();
 
-        if (!idCab || !desde || !hasta || hasta <= desde) {
+        if (!idCab || !fechas) {
+            ultimaAlertaClave = "";
+            return Promise.resolve(false);
+        }
+
+        if (fechas.hasta <= fechas.desde) {
             ultimaAlertaClave = "";
             return Promise.resolve(false);
         }
 
         var seq = ++seqConsulta;
-        var clave = idCab + "|" + desde + "|" + hasta;
-        var url =
-            API_VERIFICAR_FECHA +
-            "?id_cabana=" + encodeURIComponent(idCab) +
-            "&fecha_desde=" + encodeURIComponent(desde) +
-            "&fecha_hasta=" + encodeURIComponent(hasta);
 
-        return fetch(url)
+        var idReserva = obtenerIdReserva();
+
+        var clave =
+            idCab + "|" +
+            fechas.desde + "|" +
+            fechas.hasta + "|" +
+            idReserva;
+
+        var parametros = new URLSearchParams({
+            id_cabana: idCab,
+            fecha_desde: fechas.desde,
+            fecha_hasta: fechas.hasta
+        });
+
+        if (idReserva > 0) {
+            parametros.append("id_reserva", idReserva);
+        }
+
+        return fetch(API_VERIFICAR_FECHA + "?" + parametros.toString())
             .then(function (resp) {
+                if (!resp.ok) {
+                    throw new Error("Error al consultar disponibilidad");
+                }
+
                 return resp.json();
             })
             .then(function (data) {
                 if (seq !== seqConsulta) return false;
+
                 var choca = Boolean(data && data.ok && data.coincide);
+
                 if (choca) {
                     if (mostrarAlerta && ultimaAlertaClave !== clave) {
                         ultimaAlertaClave = clave;
-                        alert("Error, la fecha coincide con otra reserva");
+                        alert("La cabaña ya tiene una reserva en ese horario.");
                     }
+
                     return true;
                 }
+
                 ultimaAlertaClave = "";
                 return false;
             })
             .catch(function () {
+                if (seq === seqConsulta) {
+                    console.error("No se pudo verificar la disponibilidad.");
+                }
+
                 return false;
             });
     }
 
-    selectCabana.addEventListener("change", function () {
+    function verificarCambio() {
         ultimaAlertaClave = "";
         consultarChoque(true);
-    });
+    }
 
-    inputDesde.addEventListener("change", function () {
-        consultarChoque(true);
-    });
+    selectCabana.addEventListener("change", verificarCambio);
+    inputDesde.addEventListener("change", verificarCambio);
+    inputHasta.addEventListener("change", verificarCambio);
+    inputHoraDesde.addEventListener("change", verificarCambio);
+    inputHoraHasta.addEventListener("change", verificarCambio);
 
-    inputHasta.addEventListener("change", function () {
-        consultarChoque(true);
-    });
-
-    // Fase de captura (true) para frenar antes de que corra el submit de popup-serv.js
     form.addEventListener("submit", function (e) {
         if (omitirSiguienteSubmit) {
             omitirSiguienteSubmit = false;
             return;
         }
 
-        if (esModoEdicion()) return;
+        var fechas = obtenerFechas();
 
-        var idCab = selectCabana.value;
-        var desde = inputDesde.value;
-        var hasta = inputHasta.value;
+        if (!selectCabana.value || !fechas) return;
 
-        if (!idCab || !desde || !hasta || hasta <= desde) return;
+        if (fechas.hasta <= fechas.desde) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+
+            alert("La fecha y hora de salida deben ser posteriores a las de entrada.");
+            return;
+        }
 
         e.preventDefault();
         e.stopImmediatePropagation();
 
         consultarChoque(false).then(function (choca) {
             if (choca) {
-                alert("Error, la fecha coincide con otra reserva");
+                alert("La cabaña ya tiene una reserva en ese horario.");
                 return;
             }
 
             omitirSiguienteSubmit = true;
+
             if (typeof form.requestSubmit === "function") {
                 form.requestSubmit();
             } else {
-                form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+                form.dispatchEvent(
+                    new Event("submit", {
+                        cancelable: true,
+                        bubbles: true
+                    })
+                );
             }
         });
     }, true);
+
 })();

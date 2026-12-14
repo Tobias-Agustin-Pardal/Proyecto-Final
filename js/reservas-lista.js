@@ -53,6 +53,15 @@ document.addEventListener("DOMContentLoaded", function () {
         return "pendiente";
     }
 
+    function normalizarValorSelectEstado(valor) {
+        var v = String(valor || "todos").toLowerCase().trim();
+        if (v === "cancelada" || v === "canceladas" || v === "baja") return "cancelada";
+        if (v === "finalizada" || v === "finalizadas" || v === "finalizado") return "finalizada";
+        if (v === "en_curso" || v === "en curso" || v === "curso") return "curso";
+        if (v === "pendiente" || v === "pendientes") return "pendiente";
+        return "todos";
+    }
+
     function estadoParaApi(estadoNorm) {
         if (estadoNorm === "curso") return "en curso";
         if (estadoNorm === "finalizada") return "finalizada";
@@ -138,7 +147,14 @@ document.addEventListener("DOMContentLoaded", function () {
         var estadoNorm = normalizarEstadoFiltro(res.estado_reserva);
         var estadoInfo = mapearEstadoReserva(res.estado_reserva);
         var noches = calcularNoches(res.fecha_inicio, res.fecha_fin);
-        var rangoFechas = formatearFechaCorta(res.fecha_inicio) + " al " + formatearFechaCorta(res.fecha_fin) + " (" + noches + (noches === 1 ? " día)" : " días)");
+        var horaDesde = String(res.fecha_inicio || "").slice(11, 16);
+        var horaHasta = String(res.fecha_fin || "").slice(11, 16);
+
+        var rangoFechas =
+            formatearFechaCorta(res.fecha_inicio) + " " + horaDesde +
+            " al " +
+            formatearFechaCorta(res.fecha_fin) + " " + horaHasta +
+            " (" + noches + (noches === 1 ? " día)" : " días)");
 
         var tarjeta = document.createElement("div");
         tarjeta.className = "tarjeta-alq" + (estadoNorm === "cancelada" ? " cancelada" : "");
@@ -224,10 +240,18 @@ document.addEventListener("DOMContentLoaded", function () {
     function obtenerReservasFiltradas() {
         var texto = filtroNombre ? filtroNombre.value.trim().toLowerCase() : "";
         var cabSel = filtroCabana ? filtroCabana.value : "todas";
-        var estSel = filtroEstado ? filtroEstado.value : "todos";
+        var estSel = filtroEstado ? normalizarValorSelectEstado(filtroEstado.value) : "todos";
         var fechaSel = filtroFecha ? filtroFecha.value : "";
 
         return reservasCache.filter(function (res) {
+            var estadoResNorm = normalizarEstadoFiltro(res.estado_reserva);
+
+            if (estSel === "todos") {
+                if (estadoResNorm === "cancelada") return false;
+            } else {
+                if (estadoResNorm !== estSel) return false;
+            }
+
             if (texto) {
                 var full = ((res.nombre_cliente || "") + " " + (res.apellido_cliente || "") + " " + (res.dni_cliente || "")).toLowerCase();
                 if (full.indexOf(texto) === -1) return false;
@@ -235,10 +259,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (cabSel && cabSel !== "todas") {
                 if (String(res.id_cabana || "") !== String(cabSel)) return false;
-            }
-
-            if (estSel && estSel !== "todos") {
-                if (normalizarEstadoFiltro(res.estado_reserva) !== estSel) return false;
             }
 
             if (fechaSel) {
@@ -353,6 +373,8 @@ document.addEventListener("DOMContentLoaded", function () {
         var inpMail = document.getElementById("resMail");
         var inpDesde = document.getElementById("resFechaDesde");
         var inpHasta = document.getElementById("resFechaHasta");
+        var inpHoraDesde = document.getElementById("resHoraDesde");
+        var inpHoraHasta = document.getElementById("resHoraHasta");
 
         if (inpNom) inpNom.value = res.nombre_cliente || "";
         if (inpApe) inpApe.value = res.apellido_cliente || "";
@@ -361,6 +383,14 @@ document.addEventListener("DOMContentLoaded", function () {
         if (inpMail) inpMail.value = res.mail_cliente || "";
         if (inpDesde) inpDesde.value = String(res.fecha_inicio || "").slice(0, 10);
         if (inpHasta) inpHasta.value = String(res.fecha_fin || "").slice(0, 10);
+
+        if (inpHoraDesde) {
+            inpHoraDesde.value = String(res.fecha_inicio || "").slice(11, 16) || "14:00";
+        }
+
+        if (inpHoraHasta) {
+            inpHoraHasta.value = String(res.fecha_fin || "").slice(11, 16) || "10:00";
+        }
 
         if (typeof window.limpiarBurbujasServicios === "function") {
             window.limpiarBurbujasServicios();

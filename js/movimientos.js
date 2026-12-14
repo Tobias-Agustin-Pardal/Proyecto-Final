@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-    var USAR_MODO_PRUEBA_LOCAL = true;
+    var USAR_MODO_PRUEBA_LOCAL = false;
     var API_MOVIMIENTOS_LISTA = "/kalua_gestion/api/movimientos/movimiento_lista.php";
     var API_MOVIMIENTO_ALTA = "/kalua_gestion/api/movimientos/movimiento_alta.php";
     var API_METODOS_PAGO = "/kalua_gestion/api/metodo_pago/mp_lista.php";
@@ -136,8 +136,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         var metodosBase = [
             { id_metodo: 1, nombre_metodo: "Efectivo" },
-            { id_metodo: 2, nombre_metodo: "Transferencia" },
-            { id_metodo: 3, nombre_metodo: "Tarjeta" }
+            { id_metodo: 2, nombre_metodo: "Transferencia" }
+            //agregar otro metodo
         ];
 
         function poblarSelect(lista) {
